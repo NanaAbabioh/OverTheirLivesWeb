@@ -67,14 +67,13 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
   draw();
 })();
 
-/* ---------- The library film plays while it is on screen ---------- */
+/* ---------- The library shelf drifts from right to left, without end ---------- */
 (function () {
-  var v = document.getElementById('lib-film'); if (!v) return;
-  if (OTL_STILL) { v.controls = true; return; }
-  if (!('IntersectionObserver' in window)) { v.play(); return; }
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
-  }, { threshold: 0.35 }).observe(v);
+  var shelf = document.getElementById('shelf'); if (!shelf || OTL_STILL) return;
+  var run = shelf.querySelector('.shelf-run'), set = run.querySelector('.shelf-set');
+  var twin = set.cloneNode(true); twin.setAttribute('aria-hidden', 'true'); run.appendChild(twin);
+  run.style.animationDuration = Math.round(set.offsetWidth / 34) + 's';
+  shelf.classList.add('go');
 })();
 
 /* ---------- Pray now: two questions, then the prayer room ---------- */
