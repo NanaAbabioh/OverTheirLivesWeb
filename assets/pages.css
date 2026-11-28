@@ -199,9 +199,9 @@ hr.rule { border: none; border-top: 1px solid var(--hair); margin: 40px 0; }
   margin: 16px 0 8px;
 }
 .shot {
-  aspect-ratio: 9 / 18;
-  border: 2px dashed var(--hair);
-  border-radius: 24px;
+  aspect-ratio: 600 / 1300;
+  border: 6px solid #1c1a18;
+  border-radius: 26px;
   background: var(--surface);
   display: flex;
   align-items: center;
@@ -209,10 +209,9 @@ hr.rule { border: none; border-top: 1px solid var(--hair); margin: 40px 0; }
   text-align: center;
   color: var(--ink-soft);
   font-size: 0.85rem;
-  padding: 16px;
   overflow: hidden;
 }
-.shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 22px; display: block; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 /* ---------- FAQ ---------- */
 .faq h2 {
@@ -223,35 +222,24 @@ hr.rule { border: none; border-top: 1px solid var(--hair); margin: 40px 0; }
 .faq .qa { padding-bottom: 20px; border-bottom: 1px solid var(--hair); }
 .faq .qa:last-child { border-bottom: none; }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  border-top: 1px solid var(--hair);
-  margin-top: 56px;
-  padding: 40px 0 48px;
-  text-align: center;
+/* footer: who we are and where to find us, in two short rows */
+footer { margin-top: 56px; border-top: 1px solid var(--hair); padding: 26px 0 calc(22px + env(safe-area-inset-bottom, 0px)); font-size: .88rem; color: var(--ink-soft); line-height: 1.55; text-align: left; }
+.foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; }
+.foot-id { display: flex; align-items: center; gap: 14px; }
+.foot-id p { margin: 0; }
+.foot-id strong { color: var(--ink); font-weight: 600; }
+.socials { display: flex; gap: 10px; }
+.socials a { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--hair); color: var(--ink); transition: border-color .2s ease, background .2s ease; }
+.socials a:hover { border-color: var(--accent); background: rgba(138,106,42,.1); }
+.socials svg { width: 18px; height: 18px; fill: currentColor; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 20px; padding-top: 14px; border-top: 1px solid var(--hair); }
+.foot-links a { color: var(--ink); text-decoration: none; }
+.foot-links a:hover { color: var(--accent); text-decoration: underline; }
+.foot-line { margin: 0; padding-top: 14px; border-top: 1px solid var(--hair); align-self: stretch; font-size: .82rem; white-space: nowrap; }
+@media (max-width: 700px) {
+  .foot { grid-template-columns: 1fr; gap: 14px; }
+  .foot-line { border-top: none; padding-top: 0; }
 }
-.site-footer .footer-mark {
-  width: 60px; height: 60px; border-radius: 13px;
-  margin-bottom: 16px; box-shadow: 0 6px 20px rgba(36,31,26,0.16);
-}
-.site-footer .socials {
-  display: flex; justify-content: center; gap: 16px; margin: 0 0 20px;
-}
-.site-footer .socials a {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--hair); color: var(--ink);
-  transition: border-color 0.2s, background 0.2s, transform 0.2s;
-}
-.site-footer .socials a:hover { border-color: var(--accent); background: rgba(138,106,42,0.1); transform: translateY(-2px); }
-.site-footer .socials svg { width: 19px; height: 19px; fill: currentColor; }
-.foot-company { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.7; margin: 0 0 4px; }
-.foot-company strong { color: var(--ink); font-weight: 600; }
-.foot-address { color: var(--ink-soft); }
-.foot-links { margin-top: 6px; }
-.foot-links a { color: var(--brand); }
-.foot-dot { color: var(--ink-faint); margin: 0 8px; }
-.foot-copy { font-size: 0.82rem; color: var(--ink-soft); letter-spacing: 0.04em; margin-top: 14px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 680px) {
@@ -264,3 +252,11 @@ hr.rule { border: none; border-top: 1px solid var(--hair); margin: 40px 0; }
   .nav-links a { font-size: 0.9rem; }
   .shots { grid-template-columns: 1fr; max-width: 280px; margin-inline: auto; }
 }
+
+/* the mark: the child stays, the wreath turns */
+.spin-mark { position: relative; display: block; flex: none; width: 40px; height: 40px; }
+.spin-mark > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; margin: 0; }
+.spin-mark > .lv { animation: otl-turn 36s linear infinite; }
+.foot-id .spin-mark { width: 44px; height: 44px; }
+@keyframes otl-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin-mark > .lv { animation: none; } }
