@@ -94,7 +94,6 @@ h2 { font-family: var(--title); font-weight: 400; font-size: clamp(1.9rem, 4.6vw
 .room .words { font-family: var(--prayer); font-size: 1.22rem; line-height: 1.95; white-space: pre-line; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.55); }
 .room .words .nm { color: #E3B866; }
 .room-end { margin-top: 64px; padding-top: 28px; border-top: 1px solid rgba(250,247,240,.2); }
-.room-end p { color: rgba(250,247,240,.78); margin: 0 0 22px; }
 .room .btn.amen { background: #FAF7F0; color: #03224A; }
 .music-bar { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 10px var(--gutter-r) 10px var(--gutter-l); }
 .music-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 40px; }
@@ -251,3 +250,19 @@ a.btn svg { width: 20px; height: 20px; flex: none; }
 .foot-id .spin-mark { width: 44px; height: 44px; }
 @keyframes otl-turn { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin-mark > .lv { animation: none; } }
+
+/* after Amen */
+.after .src { margin-bottom: 10px; }
+.room .after h2 { margin-bottom: 14px; outline: none; }
+.after .say { color: rgba(250,247,240,.82); margin: 0 0 34px; }
+.after .blk { padding: 24px 0; border-top: 1px solid rgba(250,247,240,.2); }
+.after .blk h3 { font-family: var(--title); font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }
+.after .blk p { margin: 0 0 16px; color: rgba(250,247,240,.75); font-size: .98rem; }
+.after .mail { display: flex; flex-wrap: wrap; gap: 10px; }
+.after .mail input[type="email"] { flex: 1 1 200px; min-width: 0; font: inherit; color: #FAF7F0; background: rgba(250,247,240,.08); border: 1px solid rgba(250,247,240,.35); border-radius: var(--r); padding: 13px 16px; }
+.after .mail input::placeholder { color: rgba(250,247,240,.55); }
+.after .blk .fine { font-size: .84rem; margin: 12px 0 0; color: rgba(250,247,240,.6); }
+.after .btn.line { background: transparent; color: #FAF7F0; border-color: rgba(250,247,240,.45); display: inline-flex; align-items: center; gap: 10px; }
+.after .btn.line svg { width: 18px; height: 18px; }
+.after .socials a { color: #FAF7F0; border-color: rgba(250,247,240,.35); }
+.after .done { display: block; margin-top: 30px; color: rgba(250,247,240,.8); font: inherit; font-size: .95rem; background: none; border: none; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }

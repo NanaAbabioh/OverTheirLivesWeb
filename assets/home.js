@@ -121,8 +121,9 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
         var s = document.createElement('span'); s.className = 'nm'; s.textContent = state.name; words.appendChild(s);
       } else { words.appendChild(document.createTextNode(PRON[state.gender][m[1]] || part)); }
     });
-    $('p-after').textContent = 'In the app, a prayer like this is ready for ' + state.name + ' every day, written for the age ' + PRON[state.gender]['he/she'] + ' is now.';
+    $('pray-part').hidden = false; $('after').hidden = true;
     sheet.hidden = true; room.hidden = false; room.scrollTop = 0; $('room-close').focus();
+    if (window.otlCount) otlCount('web_prayer_begun');
   }
   function stopMusic() {
     player.pause();
@@ -133,9 +134,35 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
     b.hidden = false;
     b.addEventListener('click', function () { opener = b; openSheet(); });
   });
+  [].forEach.call(document.querySelectorAll('.anthem, .svc'), function (a) {
+    a.addEventListener('click', function () { if (window.otlCount) otlCount('web_listen'); });
+  });
   $('sheet-close').addEventListener('click', closeAll);
   $('room-close').addEventListener('click', closeAll);
-  $('amen').addEventListener('click', closeAll);
+  // After Amen: a quiet word, and three ways to stay near
+  $('amen').addEventListener('click', function () {
+    $('after-h').textContent = 'You have prayed over ' + state.name + ' today.';
+    $('mail-fine').textContent = 'Only your email is sent to us. ' + state.name + "'s name stays on this page.";
+    $('pray-part').hidden = true; $('after').hidden = false; room.scrollTop = 0; $('after-h').focus();
+    if (window.otlCount) otlCount('web_amen');
+  });
+  $('after-done').addEventListener('click', closeAll);
+  $('mail-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, go = $('mail-go');
+    go.disabled = true; go.textContent = 'Sending';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { if (!r.ok) throw 0; form.hidden = true; if (window.otlCount) otlCount('web_email_left'); $('mail-say').textContent = 'Thank you. We will write on the day the app arrives.'; })
+      .catch(function () { go.disabled = false; go.textContent = 'Let me know'; $('mail-fine').textContent = 'That did not go through. Please try again, or write to support@overtheirlives.com.'; });
+  });
+  $('share-go').addEventListener('click', function () {
+    var link = 'https://overtheirlives.com/';
+    if (window.otlCount) otlCount('web_share');
+    if (navigator.share) { navigator.share({ title: 'Over Their Lives', url: link }).catch(function () {}); return; }
+    var done = function () { $('share-txt').textContent = 'Link copied'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, function () { $('share-txt').textContent = 'overtheirlives.com'; });
+    else $('share-txt').textContent = 'overtheirlives.com';
+  });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !(sheet.hidden && room.hidden)) closeAll(); });
   $('child-name').addEventListener('input', function (e) { state.name = e.target.value.trim(); sync(); });
   $('child-name').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !next.disabled) next.click(); });
