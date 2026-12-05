@@ -126,7 +126,7 @@ h2 { font-family: var(--title); font-weight: 400; font-size: clamp(1.9rem, 4.6vw
 .site-nav { border-bottom: 1px solid var(--hair); }
 .site-nav .nav-wrap { max-width: 1040px; margin: 0 auto; padding: 14px var(--gutter-r) 14px var(--gutter-l); display: flex; align-items: center; gap: 12px; }
 .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-.nav-brand { font-family: var(--title); font-size: 1.2rem; font-weight: 500; color: var(--brand); }
+.nav-brand { font-family: var(--title); font-size: 1.2rem; font-weight: 500; background: linear-gradient(90deg, #33307F, #7B1F6E 50%, #B5234F); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .nav-links { margin-left: auto; display: flex; gap: 24px; }
 .nav-links a { font-size: .96rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .nav-links a:hover { color: var(--accent); }

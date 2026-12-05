@@ -43,6 +43,9 @@ a:hover { color: var(--accent); }
   z-index: 20;
 }
 .topbar .wrap {
+  max-width: 1040px;
+  padding-left: 24px;
+  padding-right: 24px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -55,9 +58,9 @@ a:hover { color: var(--accent); }
   font-family: var(--serif);
   font-size: 1.2rem;
   font-weight: 500;
-  color: var(--brand);
+  background: linear-gradient(90deg, #33307F, #7B1F6E 50%, #B5234F); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.topbar .nav-links { margin-left: auto; display: flex; gap: 22px; }
+.topbar .nav-links { margin-left: auto; display: flex; gap: 24px; }
 .topbar .nav-links a {
   font-weight: 400;
   font-size: 0.96rem;
@@ -80,7 +83,7 @@ a:hover { color: var(--accent); }
   justify-content: space-between;
   column-gap: 56px;
 }
-.doc-head { grid-area: head; padding: 52px 0 0; }
+.doc-head { grid-area: head; padding: 56px 0 0; }
 .doc-body { grid-area: body; min-width: 0; }
 nav.toc   { grid-area: toc; }
 
