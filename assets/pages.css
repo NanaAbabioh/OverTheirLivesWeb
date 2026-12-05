@@ -85,7 +85,7 @@ a:hover { color: var(--accent); }
 }
 
 /* ---------- Page body ---------- */
-main { padding: 56px 0 24px; }
+main.wrap { padding-top: 56px; padding-bottom: 24px; }
 
 .page-head { margin-bottom: 14px; }
 .eyebrow {
