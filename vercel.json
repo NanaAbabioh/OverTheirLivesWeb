@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/how-it-works", "destination": "/", "permanent": false }
+    { "source": "/how-it-works", "destination": "/", "permanent": false },
+    { "source": "/pray", "destination": "/pray/purpose", "permanent": false }
   ],
   "rewrites": [
     { "source": "/join/:token*", "destination": "/join" },
