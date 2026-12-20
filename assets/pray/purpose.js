@@ -1,6 +1,7 @@
 /* Week of Prayer: Walking in God's Plan & Purpose (1 to 7 January 2027).
    The prayers are the approved ones from the app's library, copied on 14 December 2026.
-   ** marks the one coloured phrase the carousel gave a card. Built by a script; change the prayers in the library first. */
+   ** marks the one coloured phrase the carousel gave a card. Built by a script; change the prayers in the library first.
+   Day order changed on 19 December 2026 to the founder's new order (Embracing 3, Daily Life 4, Persevering 6). */
 window.OTL_WEEK = {
  "slug": "purpose",
  "theme": "Walking in God's Plan & Purpose",
@@ -178,6 +179,84 @@ window.OTL_WEEK = {
    }
   },
   {
+   "title": "Embracing Their Unique Path",
+   "head": [
+    "Embracing their unique ",
+    "path."
+   ],
+   "ref": "Romans 12:6",
+   "verse": "Having gifts differing according to the grace that was given to us, if prophecy, let us prophesy according to the proportion of our faith;",
+   "prayers": {
+    "little_ones": [
+     [
+      "Dear Father, I praise You for the beauty of who You are.",
+      "Everything You make shows Your care. You have cared for this family in more ways than I can number, and Your kindness to us is fresh each day.",
+      "I thank You for Your tender love."
+     ],
+     [
+      "Father, let [name] grow up content and glad in the unique path You have chosen for [him/her].",
+      "Guard [him/her] from being pressed into someone else's mold, or made to live out another person's dream.",
+      "Do not let [him/her] be measured against another child's pace and path, Lord, and keep me from comparing [him/her] with anyone.",
+      "Help me to celebrate [him/her] for who You made [him/her] to be.",
+      "You give each person gifts according to Your grace, and You place each one where You want.",
+      "Give [name] the gifts of grace You chose for [him/her], and set [him/her] in the place You have prepared for [him/her].",
+      "I decree by Your Word that envy and rivalry find no room in [name]'s life."
+     ],
+     [
+      "Thank You, Father, for the grace that made [name] unlike anyone else.",
+      "Thank You for the one-of-a-kind life [he/she] is already living, and for the path [he/she] will walk without copying anyone.",
+      "You began this good work in [him/her], and You will complete it.",
+      "You are wise in all You do, and I give You the praise."
+     ]
+    ],
+    "growing_ones": [
+     [
+      "Most High God, I worship You, for You are holy and You are loving.",
+      "You have loved this family fully. **Each of us is known to You by name,** and Your love for us has never run short.",
+      "I thank You with all my heart."
+     ],
+     [
+      "Father, I pray that [name] embraces **the unique path You gave [him/her],** and is content and confident in it.",
+      "When friends seem further ahead, do not let envy rise in [him/her].",
+      "Keep what others are doing from pulling [him/her] off [his/her] road, Lord.",
+      "**Fix [his/her] eyes on Jesus,** so that [he/she] runs the race set before [him/her] and not the one beside [him/her].",
+      "You gave [name] **grace that fits [him/her] and no one else.**",
+      "Let [him/her] value the gifts You gave [him/her], and be glad for the gifts You gave to others without competing with anyone.",
+      "[name] stands in the place You chose for [him/her], and it is a good place."
+     ],
+     [
+      "Father, I praise You that You have answered, and I receive this for [name] with thanks.",
+      "Thank You that Your grace gave [him/her] **a life no one can copy.**",
+      "Thank You for who [he/she] is, **one of a kind and made with purpose.**",
+      "Thank You that [he/she] will run [his/her] race without looking around.",
+      "You do all things well, and I lift Your name high."
+     ]
+    ],
+    "young_ones": [
+     [
+      "Father God, I magnify Your name. You are generous, and every good gift comes from You.",
+      "You have given freely to this family, to each of us according to Your wisdom, and what You have given has always been right for us. I praise You for Your goodness."
+     ],
+     [
+      "Lord, give [name] the courage to walk the road You marked out for [him/her], even when it looks different from everyone else's.",
+      "Free [him/her] from chasing paths only because they look impressive.",
+      "Keep [his/her] eyes on what You have called [him/her] to, Father, and not on what others are doing.",
+      "When comparison grows loud, remind [him/her] that being faithful means being who You made [him/her] to be.",
+      "The grace You gave [name] is for [him/her] alone.",
+      "No one else can fill the place You gave [him/her].",
+      "Give [name] a settled heart with nothing to prove to anyone."
+     ],
+     [
+      "Lord, I thank You for the grace You measured out for [name] alone.",
+      "Thank You for the courage [he/she] already shows when [he/she] walks a road that differs from others.",
+      "You are a good Father, and You give good gifts to those who ask You.",
+      "Thank You that comparison will not move [name].",
+      "You made [him/her], and what You make is good. I praise You forever."
+     ]
+    ]
+   }
+  },
+  {
    "title": "Purpose in Daily Life",
    "head": [
     "Purpose in daily ",
@@ -255,87 +334,6 @@ window.OTL_WEEK = {
       "Thank You for the steady, faithful life these days are building in [him/her].",
       "You see what is done in secret, and You reward it.",
       "All honor belongs to You, now and forever."
-     ]
-    ]
-   }
-  },
-  {
-   "title": "Persevering Past Obstacles",
-   "head": [
-    "Persevering past ",
-    "obstacles."
-   ],
-   "ref": "Isaiah 14:27",
-   "verse": "For Yahweh of Armies has planned, and who can stop it? His hand is stretched out, and who can turn it back?",
-   "prayers": {
-    "little_ones": [
-     [
-      "Mighty God, I praise You, for nothing is too hard for You.",
-      "You can do all things, and no one can turn back Your hand.",
-      "You have kept this family by Your power through every year. I give You all the glory."
-     ],
-     [
-      "Lord, let no closed door keep [name] from the path You have for [him/her].",
-      "Remove every hindrance raised against Your plan for [him/her], and break it in the name of Jesus before it takes root.",
-      "Do not let any early setback become the end of [his/her] story, Father.",
-      "Whatever hard thing [name] meets, work it together for [his/her] good.",
-      "You have planned good for [name], and no one can stop it.",
-      "No obstacle can cancel what You have purposed for [name], and every purpose You formed for [him/her] will be fully carried out.",
-      "Give [him/her] a persevering heart that keeps going and does not give up, Lord, and finish the work You have begun in [him/her]."
-     ],
-     [
-      "Lord, I thank You for Your answer, and I receive it for [name].",
-      "Thank You for settling [his/her] future before any obstacle ever arose.",
-      "Thank You for the plan You are already working out in [him/her], and for the day [he/she] stands on the other side of every barrier.",
-      "No purpose of Yours can be held back.",
-      "You are the Lord of hosts, strong and mighty, and I worship You."
-     ]
-    ],
-    "growing_ones": [
-     [
-      "Dear God, I thank You that **You have never once failed this family.**",
-      "You have opened doors for us that no one could shut, and You have brought us safely to this day.",
-      "Your strong hand has held us, and I praise You."
-     ],
-     [
-      "Lord, show [name] that being told no by people **does not close the path You have for [him/her].**",
-      "When [he/she] falls short or is passed over, let no voice deceive [him/her] into thinking it is final, or that it says anything about [his/her] future.",
-      "Strengthen [him/her] when the barriers keep coming, Father, so that [he/she] does not give up.",
-      "Give [him/her] the courage to get up and try again, and **a heart that perseveres.**",
-      "**Your plan for [name] holds firm** against everything that opposes it.",
-      "No person and no circumstance can hold back what You are doing in [him/her].",
-      "Take every setback [name] meets and work it into the good You have purposed for [him/her]."
-     ],
-     [
-      "I praise You, Lord, for the future You keep for [name] when doors close.",
-      "Thank You for **the courage [he/she] has to try again.**",
-      "You are a good Father, and You give strength to those who ask You.",
-      "Thank You that [name] will keep walking in what You have called [him/her] to, whatever stands in the way.",
-      "**No one can turn back Your hand.** I give You glory and honor."
-     ]
-    ],
-    "young_ones": [
-     [
-      "Holy Father, I bless You, for You are the Lord Almighty.",
-      "What You plan, You carry out, and no power can stand against You.",
-      "You have kept this family by Your strong hand, and Your purposes for us have stood. I worship You."
-     ],
-     [
-      "Father, keep [name] on the path You have called [him/her] to, whatever stands in the way.",
-      "When someone tells [him/her] that [he/she] cannot do it, do not let that voice decide [his/her] direction.",
-      "When a door closes or a plan falls apart, let [him/her] know that Your plan for [him/her] has not fallen apart with it.",
-      "Give [name] the strength to keep going, Lord, and never let [him/her] give up on where You are taking [him/her].",
-      "Turn every rejection [he/she] meets toward [his/her] good.",
-      "I decree by Your Word that nothing standing against [name] can restrain Your purpose for [him/her].",
-      "What You intend for [him/her] will come to pass."
-     ],
-     [
-      "I give You thanks, Lord, for the good You have purposed for [name], which no opposition can cancel.",
-      "Thank You that [he/she] keeps standing when doors close.",
-      "Thank You that nothing will stop [him/her] from walking in Your plan.",
-      "You have heard this prayer, Father, and I thank You for hearing me.",
-      "You have planned, and no one can stop You.",
-      "All power and all praise belong to You."
      ]
     ]
    }
@@ -423,79 +421,82 @@ window.OTL_WEEK = {
    }
   },
   {
-   "title": "Embracing Their Unique Path",
+   "title": "Persevering Past Obstacles",
    "head": [
-    "Embracing their unique ",
-    "path."
+    "Persevering past ",
+    "obstacles."
    ],
-   "ref": "Romans 12:6",
-   "verse": "Having gifts differing according to the grace that was given to us, if prophecy, let us prophesy according to the proportion of our faith;",
+   "ref": "Isaiah 14:27",
+   "verse": "For Yahweh of Armies has planned, and who can stop it? His hand is stretched out, and who can turn it back?",
    "prayers": {
     "little_ones": [
      [
-      "Dear Father, I praise You for the beauty of who You are.",
-      "Everything You make shows Your care. You have cared for this family in more ways than I can number, and Your kindness to us is fresh each day.",
-      "I thank You for Your tender love."
+      "Mighty God, I praise You, for nothing is too hard for You.",
+      "You can do all things, and no one can turn back Your hand.",
+      "You have kept this family by Your power through every year. I give You all the glory."
      ],
      [
-      "Father, let [name] grow up content and glad in the unique path You have chosen for [him/her].",
-      "Guard [him/her] from being pressed into someone else's mold, or made to live out another person's dream.",
-      "Do not let [him/her] be measured against another child's pace and path, Lord, and keep me from comparing [him/her] with anyone.",
-      "Help me to celebrate [him/her] for who You made [him/her] to be.",
-      "You give each person gifts according to Your grace, and You place each one where You want.",
-      "Give [name] the gifts of grace You chose for [him/her], and set [him/her] in the place You have prepared for [him/her].",
-      "I decree by Your Word that envy and rivalry find no room in [name]'s life."
+      "Lord, let no closed door keep [name] from the path You have for [him/her].",
+      "Remove every hindrance raised against Your plan for [him/her], and break it in the name of Jesus before it takes root.",
+      "Do not let any early setback become the end of [his/her] story, Father.",
+      "Whatever hard thing [name] meets, work it together for [his/her] good.",
+      "You have planned good for [name], and no one can stop it.",
+      "No obstacle can cancel what You have purposed for [name], and every purpose You formed for [him/her] will be fully carried out.",
+      "Give [him/her] a persevering heart that keeps going and does not give up, Lord, and finish the work You have begun in [him/her]."
      ],
      [
-      "Thank You, Father, for the grace that made [name] unlike anyone else.",
-      "Thank You for the one-of-a-kind life [he/she] is already living, and for the path [he/she] will walk without copying anyone.",
-      "You began this good work in [him/her], and You will complete it.",
-      "You are wise in all You do, and I give You the praise."
+      "Lord, I thank You for Your answer, and I receive it for [name].",
+      "Thank You for settling [his/her] future before any obstacle ever arose.",
+      "Thank You for the plan You are already working out in [him/her], and for the day [he/she] stands on the other side of every barrier.",
+      "No purpose of Yours can be held back.",
+      "You are the Lord of hosts, strong and mighty, and I worship You."
      ]
     ],
     "growing_ones": [
      [
-      "Most High God, I worship You, for You are holy and You are loving.",
-      "You have loved this family fully. **Each of us is known to You by name,** and Your love for us has never run short.",
-      "I thank You with all my heart."
+      "Dear God, I thank You that **You have never once failed this family.**",
+      "You have opened doors for us that no one could shut, and You have brought us safely to this day.",
+      "Your strong hand has held us, and I praise You."
      ],
      [
-      "Father, I pray that [name] embraces **the unique path You gave [him/her],** and is content and confident in it.",
-      "When friends seem further ahead, do not let envy rise in [him/her].",
-      "Keep what others are doing from pulling [him/her] off [his/her] road, Lord.",
-      "**Fix [his/her] eyes on Jesus,** so that [he/she] runs the race set before [him/her] and not the one beside [him/her].",
-      "You gave [name] **grace that fits [him/her] and no one else.**",
-      "Let [him/her] value the gifts You gave [him/her], and be glad for the gifts You gave to others without competing with anyone.",
-      "[name] stands in the place You chose for [him/her], and it is a good place."
+      "Lord, show [name] that being told no by people **does not close the path You have for [him/her].**",
+      "When [he/she] falls short or is passed over, let no voice deceive [him/her] into thinking it is final, or that it says anything about [his/her] future.",
+      "Strengthen [him/her] when the barriers keep coming, Father, so that [he/she] does not give up.",
+      "Give [him/her] the courage to get up and try again, and **a heart that perseveres.**",
+      "**Your plan for [name] holds firm** against everything that opposes it.",
+      "No person and no circumstance can hold back what You are doing in [him/her].",
+      "Take every setback [name] meets and work it into the good You have purposed for [him/her]."
      ],
      [
-      "Father, I praise You that You have answered, and I receive this for [name] with thanks.",
-      "Thank You that Your grace gave [him/her] **a life no one can copy.**",
-      "Thank You for who [he/she] is, **one of a kind and made with purpose.**",
-      "Thank You that [he/she] will run [his/her] race without looking around.",
-      "You do all things well, and I lift Your name high."
+      "I praise You, Lord, for the future You keep for [name] when doors close.",
+      "Thank You for **the courage [he/she] has to try again.**",
+      "You are a good Father, and You give strength to those who ask You.",
+      "Thank You that [name] will keep walking in what You have called [him/her] to, whatever stands in the way.",
+      "**No one can turn back Your hand.** I give You glory and honor."
      ]
     ],
     "young_ones": [
      [
-      "Father God, I magnify Your name. You are generous, and every good gift comes from You.",
-      "You have given freely to this family, to each of us according to Your wisdom, and what You have given has always been right for us. I praise You for Your goodness."
+      "Holy Father, I bless You, for You are the Lord Almighty.",
+      "What You plan, You carry out, and no power can stand against You.",
+      "You have kept this family by Your strong hand, and Your purposes for us have stood. I worship You."
      ],
      [
-      "Lord, give [name] the courage to walk the road You marked out for [him/her], even when it looks different from everyone else's.",
-      "Free [him/her] from chasing paths only because they look impressive.",
-      "Keep [his/her] eyes on what You have called [him/her] to, Father, and not on what others are doing.",
-      "When comparison grows loud, remind [him/her] that being faithful means being who You made [him/her] to be.",
-      "The grace You gave [name] is for [him/her] alone.",
-      "No one else can fill the place You gave [him/her].",
-      "Give [name] a settled heart with nothing to prove to anyone."
+      "Father, keep [name] on the path You have called [him/her] to, whatever stands in the way.",
+      "When someone tells [him/her] that [he/she] cannot do it, do not let that voice decide [his/her] direction.",
+      "When a door closes or a plan falls apart, let [him/her] know that Your plan for [him/her] has not fallen apart with it.",
+      "Give [name] the strength to keep going, Lord, and never let [him/her] give up on where You are taking [him/her].",
+      "Turn every rejection [he/she] meets toward [his/her] good.",
+      "I decree by Your Word that nothing standing against [name] can restrain Your purpose for [him/her].",
+      "What You intend for [him/her] will come to pass."
      ],
      [
-      "Lord, I thank You for the grace You measured out for [name] alone.",
-      "Thank You for the courage [he/she] already shows when [he/she] walks a road that differs from others.",
-      "You are a good Father, and You give good gifts to those who ask You.",
-      "Thank You that comparison will not move [name].",
-      "You made [him/her], and what You make is good. I praise You forever."
+      "I give You thanks, Lord, for the good You have purposed for [name], which no opposition can cancel.",
+      "Thank You that [he/she] keeps standing when doors close.",
+      "Thank You that nothing will stop [him/her] from walking in Your plan.",
+      "You have heard this prayer, Father, and I thank You for hearing me.",
+      "You have planned, and no one can stop You.",
+      "All power and all praise belong to You."
      ]
     ]
    }
