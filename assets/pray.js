@@ -16,7 +16,8 @@
   /* Which day of the week it is on the visitor's own phone: 1 to 7 during the week, less before, more after. */
   function today() {
     var now = new Date(), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var m = local && /[?&]on=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);   // for testing on a developer's machine only
+    var PREVIEW = true;   // 29 December 2026: lets the founder look ahead on the live site with ?on=; set to false to switch it off
+    var m = (local || PREVIEW) && /[?&]on=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);   // otherwise for testing on a developer's machine only
     if (m) now = new Date(+m[1], +m[2] - 1, +m[3]);
     return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
   }
