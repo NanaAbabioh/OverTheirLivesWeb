@@ -182,7 +182,11 @@
      comes up to full strength as the parent reaches it. */
   function prayer(n) {
     var day = W.days[n - 1], v = el('div', 'room'), bg = el('div', 'room-bg'), inn = el('div', 'room-in');
-    bg.style.backgroundImage = 'linear-gradient(180deg, rgba(46,16,9,.92), rgba(64,24,13,.8) 30%, rgba(54,20,11,.84) 62%, rgba(32,11,6,.96)), url(/assets/pray/' + W.slug + '-scene.jpg)';
+    /* each day's room has its own picture, /assets/pray/<theme>-room-<n>.jpg; the week's scene stands in if one is missing */
+    var shade = 'linear-gradient(180deg, rgba(46,16,9,.92), rgba(64,24,13,.8) 30%, rgba(54,20,11,.84) 62%, rgba(32,11,6,.96)), ';
+    var own = new Image(); own.onerror = function () { bg.style.backgroundImage = shade + 'url(/assets/pray/' + W.slug + '-scene.jpg)'; };
+    own.src = '/assets/pray/' + W.slug + '-room-' + n + '.jpg';
+    bg.style.backgroundImage = shade + 'url(' + own.src + ')';
     v.appendChild(bg); v.appendChild(inn);
 
     var top = el('div', 'room-top'), back = el('button', null, '← All seven days'); back.type = 'button';
