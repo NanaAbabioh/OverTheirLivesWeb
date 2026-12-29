@@ -256,11 +256,14 @@
     var day = W.days[n - 1], PW = 1080, PAD = 96, IN = PW - PAD * 2;
     var F = '"Fraunces", Georgia, serif', R = '"Radio Canada Big", "DM Sans", sans-serif';
     var CREAM = '#FAF7F0', INK = '#241F1A', GOLD = '#F2C879', GOLDDARK = '#8A6A2A', THEME = W.colour;
-    var fonts = ['600 104px ' + F, '400 42px ' + F, '600 42px ' + F, '500 36px ' + R, '600 26px ' + R, '500 26px "DM Sans"', 'italic 26px "Literata"'];
+    var fonts = ['600 104px ' + F, '400 42px ' + F, '600 42px ' + F, '500 36px ' + R, '600 26px ' + R, '500 26px "DM Sans"', 'italic 46px "Literata"', '600 50px ' + F, '400 30px ' + R];
     var loaded = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
-    var mark = new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = '/assets/pray/mark-one-colour.svg'; });
+    function img(src) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
+    /* each day has its own cover picture, /assets/pray/<theme>-day-<n>.jpg; the week's scene stands in if one is missing */
+    var scene = img('/assets/pray/' + W.slug + '-day-' + n + '.jpg').then(function (im) { return im || img('/assets/pray/' + W.slug + '-scene.jpg'); });
+    var PEACH = '#F4E7D3', DEEP = '#5A2416';
 
-    return Promise.all([loaded, mark]).then(function (got) {
+    return Promise.all([loaded, img('/assets/pray/mark-one-colour.svg'), scene, img('/assets/pray/google-play-badge.png'), APPLE_LIVE ? img('/assets/pray/app-store-badge.svg') : null]).then(function (got) {
       var canvas = document.createElement('canvas'), c = canvas.getContext('2d');
       /* words as runs [text, font, colour]; wraps to width and returns the height used */
       function flow(runs, x, y, width, lh, draw, centre) {
@@ -295,26 +298,45 @@
         });
         return lines.length * lh;
       }
+      function width(text, font, gap) { c.font = font; var t = 0, k; for (k = 0; k < text.length; k++) t += c.measureText(text[k]).width + gap; return t - gap; }
+      function wreath(colour, size, x, y) {
+        if (!got[1]) return;
+        var m = document.createElement('canvas'); m.width = m.height = size * 2; var mc = m.getContext('2d');
+        mc.drawImage(got[1], 0, 0, size * 2, size * 2); mc.globalCompositeOperation = 'source-in'; mc.fillStyle = colour; mc.fillRect(0, 0, size * 2, size * 2);
+        c.drawImage(m, x, y, size, size);
+      }
       function lay(draw) {
         c.textBaseline = 'top';
-        var y = 90, label = curly(W.theme) + ' · Day ' + n + ' of 7';
-        /* the coral heading, as on the carousel cover */
-        var topH = 0;
-        if (draw) { c.fillStyle = THEME; c.fillRect(0, 0, PW, draw.top); }
-        y += spaced(label, PAD, y, '600 26px ' + R, 'rgba(250,247,240,.72)', 5.2, draw, false, IN) + 20;
-        c.font = '600 34px ' + R; if (draw) { c.fillStyle = GOLD; c.fillText('A prayer for ' + who.name + ':', PAD, y); } y += 34 * 1.3 + 14;
-        y += flow([[curly(day.head[0]), '600 104px ' + F, CREAM], [curly(day.head[1]), '600 104px ' + F, GOLD]], PAD - 4, y, IN + 8, 104, draw) + 70;
-        topH = y; y += 70;
-        /* the scripture */
-        var vf = '500 36px ' + R, verse = '“' + curly(day.verse) + '”', vh = flow([[verse, vf, INK]], 0, 0, IN - 76, 51, false);
-        var boxH = 34 + vh + 16 + 35 + 34;
+        var y = 72, pic = got[2], picH = pic ? Math.round(pic.height * PW / pic.width) : 0;
+        /* the header: the theme colour, the day's cut-paper picture under the title, and a soft curve into the page */
         if (draw) {
-          c.fillStyle = '#fff'; c.beginPath(); if (c.roundRect) c.roundRect(PAD, y, IN, boxH, [8, 24, 24, 8]); else c.rect(PAD, y, IN, boxH); c.fill();
-          c.fillStyle = THEME; c.fillRect(PAD, y, 8, boxH);
-          flow([[verse, vf, INK]], PAD + 38, y + 34, IN - 76, 51, true);
-          spaced(day.ref + ' · ' + W.translation, PAD + 38, y + 34 + vh + 16, '600 22px ' + R, GOLDDARK, 4.4, true, false, IN - 76);
+          c.fillStyle = THEME; c.fillRect(0, 0, PW, draw.top);
+          if (pic) {
+            c.drawImage(pic, 0, draw.picY, PW, picH);
+            var g = c.createLinearGradient(0, draw.picY, 0, draw.picY + 330);
+            g.addColorStop(0, THEME); g.addColorStop(.25, THEME); g.addColorStop(1, 'rgba(168,75,51,0)');
+            c.fillStyle = g; c.fillRect(0, draw.picY - 1, PW, 332);
+          }
+          c.fillStyle = CREAM; c.beginPath(); c.ellipse(PW / 2, draw.top, PW / 2 + 40, 66, 0, 0, Math.PI * 2); c.fill();
+          wreath(GOLD, 52, PAD, y);
+          spaced('Over Their Lives', PAD + 70, y + 14, '600 22px ' + R, GOLD, 6.6, true, false, IN);
+          var dl = 'DAY ' + n + ' OF 7'; spaced(dl, PW - PAD - width(dl, '600 22px ' + R, 4.4), y + 14, '600 22px ' + R, 'rgba(250,247,240,.82)', 4.4, true, false, IN);
         }
-        y += boxH + 60;
+        y += 52 + 44;
+        y += spaced(curly(W.theme), PAD, y, '600 23px ' + R, 'rgba(250,247,240,.78)', 4.6, draw, false, IN) + 8;
+        c.font = '600 34px ' + R; if (draw) { c.fillStyle = GOLD; c.fillText('A prayer for ' + who.name, PAD, y); } y += 34 * 1.3 + 12;
+        y += flow([[curly(day.head[0]), '600 104px ' + F, CREAM], [curly(day.head[1]), '600 104px ' + F, GOLD]], PAD - 4, y, IN + 8, 104, draw);
+        var picY = y - 210, topH = pic ? picY + picH : y + 110;
+        y = topH + 30;
+        /* the scripture: large italics under a gold quote mark */
+        c.font = '600 170px ' + F; if (draw) { c.fillStyle = GOLD; c.fillText('“', (PW - c.measureText('“').width) / 2, y); } y += 96;
+        y += flow([[curly(day.verse), 'italic 46px "Literata", Georgia, serif', DEEP]], PAD + 16, y, IN - 32, 67, draw, true) + 14;
+        var ref = (day.ref + ' · ' + W.translation).toUpperCase(), rw = width(ref, '600 22px ' + R, 4.4);
+        if (draw) {
+          spaced(ref, (PW - rw) / 2, y, '600 22px ' + R, GOLDDARK, 4.4, true, false, IN);
+          c.fillStyle = '#E2CFA6'; c.fillRect(PAD + 16, y + 12, (IN - 32 - rw) / 2 - 28, 2); c.fillRect((PW + rw) / 2 + 28, y + 12, (IN - 32 - rw) / 2 - 28, 2);
+        }
+        y += 35 + 70;
         /* the prayer */
         day.prayers[who.age].forEach(function (lines, i) {
           y += 16; y += spaced(PARTS[i], PAD, y, '600 22px ' + R, GOLDDARK, 4.4, draw, false, IN) - 13 + 22;
@@ -323,19 +345,23 @@
           });
         });
         y += 12; y += flow([['In Jesus’ name,', '400 42px ' + F, INK]], PAD, y, IN, 60, draw) + 30;
-        y += flow([['Amen.', '600 96px ' + F, THEME]], PAD, y, IN, 106, draw) + 40;
-        /* the sign-off */
-        y += 40;
-        if (draw && got[1]) {
-          var m = document.createElement('canvas'); m.width = m.height = 144; var mc = m.getContext('2d');
-          mc.drawImage(got[1], 0, 0, 144, 144); mc.globalCompositeOperation = 'source-in'; mc.fillStyle = GOLDDARK; mc.fillRect(0, 0, 144, 144);
-          c.drawImage(m, (PW - 72) / 2, y, 72, 72);
+        y += flow([['Amen.', '600 96px ' + F, THEME]], PAD, y, IN, 106, draw) + 70;
+        /* the foot: the app, in the founder's words, and the store badges */
+        if (draw) { c.fillStyle = PEACH; c.fillRect(0, y, PW, draw.height - y); }
+        y += 66;
+        if (draw) wreath(THEME, 80, (PW - 80) / 2, y);
+        y += 80 + 26;
+        y += flow([['Get the Over Their Lives app', '600 50px ' + F, INK]], PAD, y, IN, 62, draw, true) + 10;
+        y += flow([['to keep praying, speaking, and declaring over ' + who.name + ' every day.', '400 30px ' + R, '#5B5147']], PAD + 90, y, IN - 180, 42, draw, true) + 30;
+        var gH = 132, gW = got[3] ? Math.round(got[3].width * gH / got[3].height) : 0, aH = 90, aW = got[4] ? Math.round(got[4].width * aH / got[4].height) : 0;
+        if (draw) {
+          var bx = (PW - gW - (aW ? aW + 12 : 0)) / 2;
+          if (got[3]) c.drawImage(got[3], bx, y, gW, gH);
+          if (got[4]) c.drawImage(got[4], bx + gW + 12, y + (gH - aH) / 2, aW, aH);
         }
-        y += 72 + 16;
-        y += spaced('Over Their Lives', PAD, y, '500 26px "DM Sans", sans-serif', GOLDDARK, 6.8, draw, true, IN) - 16 + 14;
-        y += flow([['“…it will not return void, but accomplish what I sent it to do.”', 'italic 26px "Literata", Georgia, serif', GOLDDARK]], PAD, y, IN, 36, draw, true) + 22;
-        y += flow([['overtheirlives.com', '600 28px ' + R, THEME]], PAD, y, IN, 36, draw, true) + 80;
-        return { top: topH, height: y };
+        y += gH + 22;
+        y += flow([['overtheirlives.com', '600 28px ' + R, THEME]], PAD, y, IN, 36, draw, true) + 70;
+        return { top: topH, picY: picY, height: y };
       }
       canvas.width = PW; canvas.height = 10;
       var size = lay(false);

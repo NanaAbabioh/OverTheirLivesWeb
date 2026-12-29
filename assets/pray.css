@@ -109,7 +109,7 @@
 /* the prayer room: one part at a time on the week's own picture, deepened, as in the app */
 .pw .room { position: relative; background: #4a1c10; color: var(--bg); overflow-x: clip; }
 .pw .room-bg { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100svh; background-size: cover; background-position: center bottom; }
-.pw .room-in { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; max-width: 560px; margin: 0 auto; padding: 0 24px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: flex; flex-direction: column; }
+.pw .room-in { position: relative; z-index: 1; max-width: 560px; margin: -100vh auto 0; margin: -100svh auto 0; padding: 0 24px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: flex; flex-direction: column; }
 .pw .room-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; font-size: 14px; color: rgba(250,247,240,.76); }
 .pw .room-top button { padding: 6px 0; }
 .pw .room-body { flex: 1; padding: 26px 0 70px; }
