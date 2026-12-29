@@ -23,7 +23,9 @@
       else if (local || PREVIEW) m = /on=(\d{4})-(\d\d)-(\d\d)/.exec(sessionStorage.getItem('otl-on') || '');
     } catch (e) {}
     if (m) now = new Date(+m[1], +m[2] - 1, +m[3]);
-    return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
+    var d = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
+    var OPEN_EARLY = true;   // 29 December 2026, founder: every day open before the week begins, so he can look the pages over. Set to false to close them again; from the first day the real date takes over either way.
+    return d < 1 && OPEN_EARLY && !m ? 7 : d;
   }
   function dateOf(n) { return new Date(first.getFullYear(), first.getMonth(), first.getDate() + n - 1); }
   /* Dates are written the way the founder says them: Friday, 1st January. */
@@ -101,7 +103,7 @@
         t.appendChild(el('span', 'when', 'Opens ' + when));
         if (n === d + 1) b.appendChild(el('span', 'tag', 'TOMORROW'));
         b.setAttribute('aria-disabled', 'true');
-        b.addEventListener('click', function () { note.textContent = 'This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '.'; });
+        b.addEventListener('click', function () { note.textContent = 'This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '.'; note.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
       } else {
         var go = el('span', 'go', '→'); go.setAttribute('aria-hidden', 'true'); b.appendChild(go);
         b.addEventListener('click', function () { location.hash = 'day-' + n; });

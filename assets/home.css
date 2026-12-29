@@ -286,3 +286,10 @@ a.btn svg { width: 20px; height: 20px; flex: none; }
   .step .lede { font-size: 1rem; margin-bottom: 20px; }
   .step-foot .btn { width: 100%; }
 }
+
+/* the music on the app video: off until asked for */
+.film-wrap { position: relative; }
+.film-sound { position: absolute; right: 9%; bottom: 3%; display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: .82rem; font-weight: 500; color: var(--ink); background: rgba(255,253,248,.92); border: 1px solid var(--hair); border-radius: 999px; padding: 7px 14px 7px 11px; cursor: pointer; box-shadow: 0 4px 14px rgba(36,31,26,.12); }
+.film-sound svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.film-sound[aria-pressed="false"] .cross, .film-sound[aria-pressed="true"] .waves { display: none; }
+.film-sound[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--bg); }

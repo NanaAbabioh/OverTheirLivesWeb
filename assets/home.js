@@ -21,6 +21,15 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
   var film = document.getElementById('app-film');
   if (OTL_STILL) { film.controls = true; return; }
   film.play().catch(function () { film.controls = true; });   // if the phone will not start it, the parent can
+  /* It starts silent, as phones require. One tap brings the music in, another takes it out. */
+  var sound = document.getElementById('film-sound'), word = document.getElementById('film-sound-word');
+  sound.hidden = false;
+  sound.addEventListener('click', function () {
+    film.muted = !film.muted;
+    sound.setAttribute('aria-pressed', String(!film.muted));
+    word.textContent = film.muted ? 'Sound on' : 'Sound off';
+    if (!film.muted) film.play().catch(function () {});
+  });
 })();
 
 /* ---------- Why we pray: the wreath gathers round the child as each line is read ---------- */
