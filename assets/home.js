@@ -142,19 +142,10 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
   // After Amen: a quiet word, and three ways to stay near
   $('amen').addEventListener('click', function () {
     $('after-h').textContent = 'You have prayed over ' + state.name + ' today.';
-    $('mail-fine').textContent = 'Only your email is sent to us. ' + state.name + "'s name stays on this page.";
     $('pray-part').hidden = true; $('after').hidden = false; room.scrollTop = 0; $('after-h').focus();
     if (window.otlCount) otlCount('web_amen');
   });
   $('after-done').addEventListener('click', closeAll);
-  $('mail-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var form = e.target, go = $('mail-go');
-    go.disabled = true; go.textContent = 'Sending';
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { if (!r.ok) throw 0; form.hidden = true; if (window.otlCount) otlCount('web_email_left'); $('mail-say').textContent = 'Thank you. We will write on the day the app arrives.'; })
-      .catch(function () { go.disabled = false; go.textContent = 'Let me know'; $('mail-fine').textContent = 'That did not go through. Please try again, or write to support@overtheirlives.com.'; });
-  });
   $('share-go').addEventListener('click', function () {
     var link = 'https://overtheirlives.com/';
     if (window.otlCount) otlCount('web_share');

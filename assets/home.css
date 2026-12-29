@@ -221,7 +221,6 @@ a.btn svg { width: 20px; height: 20px; flex: none; }
 .shelf.go:hover .shelf-run { animation-play-state: paused; }
 @keyframes shelf { to { transform: translateX(-50%); } }
 .lib-tail { margin-top: 34px; }
-.lib-tail .soon-line { font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); margin: 16px 0 0; }
 
 /* a leaf between sections */
 .rule { max-width: 1040px; margin: var(--air) auto 0; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; align-items: center; gap: 16px; color: #B8923E; }
@@ -258,9 +257,6 @@ a.btn svg { width: 20px; height: 20px; flex: none; }
 .after .blk { padding: 24px 0; border-top: 1px solid rgba(250,247,240,.2); }
 .after .blk h3 { font-family: var(--title); font-weight: 400; font-size: 1.3rem; margin: 0 0 6px; }
 .after .blk p { margin: 0 0 16px; color: rgba(250,247,240,.75); font-size: .98rem; }
-.after .mail { display: flex; flex-wrap: wrap; gap: 10px; }
-.after .mail input[type="email"] { flex: 1 1 200px; min-width: 0; font: inherit; color: #FAF7F0; background: rgba(250,247,240,.08); border: 1px solid rgba(250,247,240,.35); border-radius: var(--r); padding: 13px 16px; }
-.after .mail input::placeholder { color: rgba(250,247,240,.55); }
 .after .blk .fine { font-size: .84rem; margin: 12px 0 0; color: rgba(250,247,240,.6); }
 .after .btn.line { background: transparent; color: #FAF7F0; border-color: rgba(250,247,240,.45); display: inline-flex; align-items: center; gap: 10px; }
 .after .btn.line svg { width: 18px; height: 18px; }
