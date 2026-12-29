@@ -262,3 +262,8 @@ a.btn svg { width: 20px; height: 20px; flex: none; }
 .after .btn.line svg { width: 18px; height: 18px; }
 .after .socials a { color: #FAF7F0; border-color: rgba(250,247,240,.35); }
 .after .done { display: block; margin-top: 30px; color: rgba(250,247,240,.8); font: inherit; font-size: .95rem; background: none; border: none; padding: 8px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+/* 29 December 2026: the app video in place of the drawn phone. Its ground is a shade off the page's, so its edges fade. */
+.app-film { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 28px; background: #f6f2ec;
+  -webkit-mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, #000 5%, #000 93%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }

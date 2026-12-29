@@ -16,31 +16,11 @@ function otlWreath(el) {
 }
 var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- The welcome, playing on the phone: the child, then the leaves gather clockwise ---------- */
+/* ---------- The app video in the hero: silent, on a loop; a still picture for those who ask for less motion ---------- */
 (function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var scene = $('scene'), mark = $('h-mark'), tag = $('h-tag'), word = $('h-word'), soon = $('h-soon');
-  var w = otlWreath(mark); w.show(12);
-  if (OTL_STILL) return;  // stays on the resting frame
-  var timers = [];
-  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
-  function run() {
-    timers.forEach(clearTimeout); timers = [];
-    [tag, word].forEach(function (el) { el.classList.remove('in'); });
-    mark.classList.add('alone'); w.show(0);
-    soon.classList.add('hide');
-    scene.classList.remove('hide');
-    var T = 1400;                                   // the child rests alone
-    at(T, function () { w.show(12); });             // leaves, one after another
-    T += 12 * 70 + 500 + 300;
-    at(T, function () { mark.classList.remove('alone'); });   // the whole mark rises into place
-    at(T + 1000, function () { tag.classList.add('in'); });
-    at(T + 2400, function () { word.classList.add('in'); });
-    at(T + 4400, function () { soon.classList.remove('hide'); });
-    at(T + 10400, function () { scene.classList.add('hide'); });
-    at(T + 11600, run);
-  }
-  run();
+  var film = document.getElementById('app-film');
+  if (OTL_STILL) { film.controls = true; return; }
+  film.play().catch(function () { film.controls = true; });   // if the phone will not start it, the parent can
 })();
 
 /* ---------- Why we pray: the wreath gathers round the child as each line is read ---------- */
