@@ -18,15 +18,21 @@
     var now = new Date(), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     var PREVIEW = true;   // 29 December 2026: lets the founder look ahead on the live site with ?on=; set to false to switch it off
     var m = (local || PREVIEW) && /[?&]on=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);   // otherwise for testing on a developer's machine only
+    try {   // the look-ahead lasts for the visit, so it survives a link that drops the ?on= part
+      if (m) sessionStorage.setItem('otl-on', m[0]);
+      else if (local || PREVIEW) m = /on=(\d{4})-(\d\d)-(\d\d)/.exec(sessionStorage.getItem('otl-on') || '');
+    } catch (e) {}
     if (m) now = new Date(+m[1], +m[2] - 1, +m[3]);
     return Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
   }
   function dateOf(n) { return new Date(first.getFullYear(), first.getMonth(), first.getDate() + n - 1); }
+  /* Dates are written the way the founder says them: Friday, 1st January. */
+  function nth(n) { var t = n % 100; return n + (t > 10 && t < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'); }
+  function dayth(on) { return WEEKDAY[on.getDay()] + ', ' + nth(on.getDate()); }
   function opens(n, d) {
     var on = dateOf(n);
     if (n - d === 1) return 'tomorrow';
-    if (n - d <= 6) return WEEKDAY[on.getDay()];
-    return WEEKDAY[on.getDay()] + ' ' + on.getDate() + ' ' + MONTH[on.getMonth()];
+    return dayth(on) + ' ' + MONTH[on.getMonth()];
   }
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -75,12 +81,12 @@
     }
     hero.appendChild(art); hero.appendChild(inn); v.appendChild(hero);
 
-    var a = dateOf(1), z = dateOf(7), span = a.getDate() + ' to ' + z.getDate() + ' ' + MONTH[z.getMonth()] + ' ' + z.getFullYear();
+    var a = dateOf(1), z = dateOf(7), span = nth(a.getDate()) + ' to ' + nth(z.getDate()) + ' ' + MONTH[z.getMonth()] + ' ' + z.getFullYear();
     var col = el('div', 'col wk'), main = el('div');
     main.appendChild(el('p', 'dates', after ? 'Prayed together from ' + span + '. All seven prayers stay open.'
-      : WEEKDAY[a.getDay()] + ' ' + a.getDate() + ' to ' + WEEKDAY[z.getDay()] + ' ' + z.getDate() + ' ' + MONTH[z.getMonth()] + ' ' + z.getFullYear() + '. A new prayer opens each morning.'));
+      : dayth(a) + ' to ' + dayth(z) + ' ' + MONTH[z.getMonth()] + '. A new prayer opens each morning.'));
     var note = el('p', 'note', after ? 'Pray them in any order, as often as you like.'
-      : d < 1 ? 'The first prayer opens on ' + WEEKDAY[a.getDay()] + ' ' + a.getDate() + ' ' + MONTH[a.getMonth()] + '.'
+      : d < 1 ? 'This prayer theme opens on ' + dayth(a) + ' ' + MONTH[a.getMonth()] + '.'
       : 'Each prayer stays open once it opens, so you can begin at any point.');
     note.setAttribute('aria-live', 'polite'); if (say) note.textContent = say;
     var list = el('ol', 'week');
@@ -95,7 +101,7 @@
         t.appendChild(el('span', 'when', 'Opens ' + when));
         if (n === d + 1) b.appendChild(el('span', 'tag', 'TOMORROW'));
         b.setAttribute('aria-disabled', 'true');
-        b.addEventListener('click', function () { note.textContent = 'This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '. It will be here for you then.'; });
+        b.addEventListener('click', function () { note.textContent = 'This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '.'; });
       } else {
         var go = el('span', 'go', '→'); go.setAttribute('aria-hidden', 'true'); b.appendChild(go);
         b.addEventListener('click', function () { location.hash = 'day-' + n; });
@@ -350,7 +356,7 @@
   function route() {
     var m = /^#day-([1-7])$/.exec(location.hash), n = m && +m[1], d = today();
     if (!n) return week();
-    if (n > d) { var when = opens(n, d); return week('This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '. It will be here for you then.'); }
+    if (n > d) { var when = opens(n, d); return week('This prayer opens ' + (when === 'tomorrow' ? 'tomorrow' : 'on ' + when) + '.'); }
     ready() ? prayer(n) : ask(n);
   }
   window.addEventListener('hashchange', route);
