@@ -73,7 +73,8 @@
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="step-h" hidden>
   <div class="sheet-in">
     <div class="sheet-top">
-      <div class="dots" aria-hidden="true"><i id="dot-1" class="on"></i><i id="dot-2"></i></div>
+      <button class="x" type="button" id="step-back" hidden>← Back</button>
+      <div class="dots" id="dots" aria-hidden="true"><i id="dot-1" class="on"></i><i id="dot-2"></i></div>
       <button class="x" type="button" id="sheet-close">Close</button>
     </div>
 
@@ -88,20 +89,20 @@
       <div class="field">
         <span class="lab" id="lab-g">You are praying for</span>
         <div class="row" role="group" aria-labelledby="lab-g">
-          <button class="chip" type="button" id="g-female" data-g="female" aria-pressed="false">A girl</button>
-          <button class="chip" type="button" id="g-male" data-g="male" aria-pressed="false">A boy</button>
+          <button class="chip" type="button" id="g-female" data-g="female" aria-pressed="false">A daughter</button>
+          <button class="chip" type="button" id="g-male" data-g="male" aria-pressed="false">A son</button>
         </div>
+        <p class="private">Praying for a grandchild or godchild? Choose the one that fits.</p>
       </div>
     </div>
 
     <div class="step" id="step-2" hidden>
       <h2>What would you like to pray?</h2>
-      <p class="lede" id="step-2-lede">Choose one to begin with.</p>
+      <p class="lede" id="step-2-lede">Tap one to begin.</p>
       <div class="topics" id="topics" role="group" aria-label="Prayers"></div>
     </div>
 
-    <div class="step-foot">
-      <button class="btn quiet" type="button" id="step-back" hidden>Back</button>
+    <div class="step-foot" id="step-foot">
       <button class="btn" type="button" id="step-next" disabled>Continue</button>
     </div>
   </div>

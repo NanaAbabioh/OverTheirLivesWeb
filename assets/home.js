@@ -68,25 +68,36 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
   var sheet = $('sheet'), room = $('room'), next = $('step-next'), back = $('step-back'), player = $('player'), opener = null;
 
   function fill(text) { return text.replace(/\[(his\/her|he\/she|him\/her)\]/g, function (_, k) { return PRON[state.gender][k]; }); }
+  /* The prayers in four groups, each with a small drawn icon. One tap on a prayer opens it. */
+  var GROUPS = [
+    ['The anthem', ['cover-them'], 'M9 18V6l10-2v12M9 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z'],
+    ['From the Psalms', ['psalm-91', 'psalm-23', 'psalm-139'], 'M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5m0-13c2-1.5 5-2 8.5-1.5v13c-3.5-.5-6.5 0-8.5 1.5m0-13v13'],
+    ['From the hymns', ['be-thou-my-vision', 'o-love'], 'M6 3.5h11a1 1 0 0 1 1 1V20l-4-2.5-4 2.5V3.5M6 3.5v14a2 2 0 0 0 2 2'],
+    ['For their day', ['school', 'friends'], 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5v2m0 14v2m9-9h-2M5 12H3m15.4-6.4L17 7M7 17l-1.4 1.4m12.8 0L17 17M7 7 5.6 5.6']
+  ];
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function drawTopics() {
     var box = $('topics'); box.textContent = '';
-    PRAYERS.forEach(function (p) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.id = 'topic-' + p.id;
-      b.setAttribute('aria-pressed', String(p.id === state.id));
-      b.appendChild(document.createTextNode(fill(p.label)));
-      var s = document.createElement('small'); s.textContent = p.ref; b.appendChild(s);
-      b.addEventListener('click', function () { state.id = p.id; drawTopics(); sync(); });
-      box.appendChild(b);
+    GROUPS.forEach(function (g) {
+      var NS = 'http://www.w3.org/2000/svg', head = make('p', 'ghead'), svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+      svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); path.setAttribute('d', g[2]); svg.appendChild(path);
+      head.appendChild(svg); head.appendChild(document.createTextNode(g[0])); box.appendChild(head);
+      g[1].forEach(function (id) {
+        var p = PRAYERS.filter(function (x) { return x.id === id; })[0];
+        var b = make('button', 'prow'), words = make('span'), go = make('em', null, '›');
+        b.type = 'button'; b.id = 'topic-' + p.id; go.setAttribute('aria-hidden', 'true');
+        words.appendChild(make('strong', null, fill(p.label))); words.appendChild(make('small', null, p.ref));
+        b.appendChild(words); b.appendChild(go);
+        b.addEventListener('click', function () { state.id = p.id; enterRoom(); });
+        box.appendChild(b);
+      });
     });
   }
   function sync() {
     $('step-1').hidden = state.step !== 1; $('step-2').hidden = state.step !== 2;
-    $('dot-2').className = state.step === 2 ? 'on' : '';
-    back.hidden = state.step === 1;
-    next.textContent = state.step === 1 ? 'Continue' : 'Begin';
-    next.disabled = state.step === 1 ? !(state.name && state.gender) : !state.id;
-    if (state.step === 2) $('step-2-lede').textContent = 'Choose one to begin with. It will be written for ' + state.name + '.';
+    back.hidden = state.step === 1; $('dots').hidden = state.step === 2; $('step-foot').hidden = state.step === 2;
+    next.disabled = !(state.name && state.gender);
+    if (state.step === 2) $('step-2-lede').textContent = 'Written for ' + state.name + '. Tap one to begin.';
   }
   function openSheet() { state.step = 1; sheet.hidden = false; document.body.style.overflow = 'hidden'; sync(); $('child-name').focus(); }
   function closeAll() { sheet.hidden = true; room.hidden = true; document.body.style.overflow = ''; stopMusic(); if (opener) opener.focus(); }
@@ -146,8 +157,7 @@ var OTL_STILL = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
   });
   back.addEventListener('click', function () { state.step = 1; sync(); });
   next.addEventListener('click', function () {
-    if (state.step === 1) { state.step = 2; drawTopics(); sync(); sheet.scrollTop = 0; }
-    else enterRoom();
+    state.step = 2; drawTopics(); sync(); sheet.scrollTop = 0;
   });
   [].forEach.call(document.querySelectorAll('.tune'), function (b) {
     b.addEventListener('click', function () {
