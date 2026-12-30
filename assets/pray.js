@@ -7,6 +7,8 @@
   /* each week brings its own colours: the theme, the deep tone for scripture, and the four shades laid over the room picture.
      A week that names none gets the first week's warm browns. */
   var ROOM = W.room || ['46,16,9', '64,24,13', '54,20,11', '32,11,6'], DEEPTONE = W.deep || '#5A2416';
+  /* headings in the saved picture and the whole-week file take the navy of the cut-paper pictures, never black (founder, 30 December 2026) */
+  var HEADTONE = W.heading || '#1A2B44';
   root.style.setProperty('--theme', W.colour);
   if (W.room) { root.style.setProperty('--room', 'rgb(' + ROOM[1] + ')'); root.style.setProperty('--veil', ROOM[3]); }
 
@@ -372,7 +374,7 @@
         y += 66;
         if (draw) wreath(THEME, 80, (PW - 80) / 2, y);
         y += 80 + 26;
-        y += flow([['Get the Over Their Lives app', '600 50px ' + F, INK]], PAD, y, IN, 62, draw, true) + 10;
+        y += flow([['Get the Over Their Lives app', '600 50px ' + F, HEADTONE]], PAD, y, IN, 62, draw, true) + 10;
         y += flow([['to keep praying, speaking, and declaring over ' + who.name + ' every day.', '400 30px ' + R, '#5B5147']], PAD + 90, y, IN - 180, 42, draw, true) + 30;
         var gH = 132, gW = got[3] ? Math.round(got[3].width * gH / got[3].height) : 0, aH = 90, aW = got[4] ? Math.round(got[4].width * aH / got[4].height) : 0;
         if (draw) {
@@ -461,7 +463,7 @@
         y += 49 + 53; caps('A week of prayer', PAD, y, '600 23px ' + R, GOLDDARK, 4.6);
         y += 23 + 22; c.font = '500 40px ' + R; c.fillStyle = SOFT; c.fillText('Seven prayers for ' + who.name, PAD, y);
         y += 40 * 1.3 + 8;
-        y += flow([[curly(W.headline[0]), '600 86px ' + F, INK], [curly(W.headline[1]), '600 86px ' + F, THEME]], PAD - 3, y, IN + 6, 90) + 44;
+        y += flow([[curly(W.headline[0]), '600 86px ' + F, HEADTONE], [curly(W.headline[1]), '600 86px ' + F, THEME]], PAD - 3, y, IN + 6, 90) + 44;
         /* the seven days' pictures, as designed: two, three, two */
         [[0, 1], [2, 3, 4], [5, 6]].forEach(function (rowOf) {
           var tw = (IN - GAP * (rowOf.length - 1)) / rowOf.length;
@@ -488,7 +490,7 @@
             caps('A prayer for ' + who.name, PW - PAD, y, '600 21px ' + R, THEME, 4.2, 1);
           }
           y += 21 + 32;
-          y += flow([[curly(named(day).head[0]), '600 64px ' + F, INK], [curly(named(day).head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
+          y += flow([[curly(named(day).head[0]), '600 64px ' + F, HEADTONE], [curly(named(day).head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
           var vh = flow([['“' + curly(day.verse) + '”', 'italic 29px ' + L, DEEP]], PAD + 34, y + 24, IN - 68, 42, true);
           if (!dry) {
             c.fillStyle = PEACH; round(PAD, y, IN, vh + 24 + 14 + 21 + 24, 22); c.fill();
@@ -515,7 +517,7 @@
         var y = 282, gH = 128, g = got[2], a = got[3], gW = g ? Math.round(g.width * gH / g.height) : 0, aH = 86, aW = a ? Math.round(a.width * aH / a.height) : 0;
         fresh(PEACH);
         wreath(147, (PW - 147) / 2, y); y += 147 + 49;
-        y += flow([['Get the Over Their Lives app', '600 71px ' + F, INK]], 94, y, PW - 188, 80, false, true) + 22;
+        y += flow([['Get the Over Their Lives app', '600 71px ' + F, HEADTONE]], 94, y, PW - 188, 80, false, true) + 22;
         y += flow([['to keep praying, speaking, and declaring over ' + who.name + ' every day.', '400 32px ' + R, DEEP]], 225, y, PW - 450, 48, false, true) + 52;
         var bx = (PW - gW - (aW ? aW + 26 : 0)) / 2;
         if (a) { c.drawImage(a, bx, y + (gH - aH) / 2, aW, aH); bx += aW + 26; }
