@@ -23,7 +23,7 @@
   /* Which day of the week it is on the visitor's own phone: 1 to 7 during the week, less before, more after. */
   function today() {
     var now = new Date(), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    var PREVIEW = false;   // 29 December 2026: lets the founder look ahead on the live site with ?on=; set to false to switch it off
+    var PREVIEW = true;   // 29 December 2026: lets the founder look ahead on the live site with ?on=; set to false to switch it off
     var m = (local || PREVIEW) && /[?&]on=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);   // otherwise for testing on a developer's machine only
     try {   // the look-ahead lasts for the visit, so it survives a link that drops the ?on= part
       if (m) sessionStorage.setItem('otl-on', m[0]);
@@ -31,7 +31,7 @@
     } catch (e) {}
     if (m) now = new Date(+m[1], +m[2] - 1, +m[3]);
     var d = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
-    var OPEN_EARLY = false;   // 29 December 2026, founder: every day open before the week begins, so he can look the pages over. Set to false to close them again; from the first day the real date takes over either way.
+    var OPEN_EARLY = true;   // 29 December 2026, founder: every day open before the week begins, so he can look the pages over. Set to false to close them again; from the first day the real date takes over either way.
     return d < 1 && OPEN_EARLY && !m ? 7 : d;
   }
   function dateOf(n) { return new Date(first.getFullYear(), first.getMonth(), first.getDate() + n - 1); }
