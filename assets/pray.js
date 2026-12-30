@@ -229,6 +229,16 @@
     end.appendChild(el('p', 'orbs-note', 'Save keeps the whole prayer as one picture on your phone.'));
 
     var d = today(), nxt = W.days[n];
+    if (d >= 7) {   // from the day the seventh prayer opens: all seven prayers as one file, made here on the phone (founder, 29 December 2026: never before day 7)
+      var whole = el('button', 'whole'), wt = el('span'), wStrong = el('strong', null, 'All seven prayers for ' + who.name); whole.type = 'button';
+      whole.appendChild(icon('M6 3.5h9l4 4v13H6zM14.5 3.5v4.5h4.5M9 12.5h7M9 16h7'));
+      wt.appendChild(el('small', null, 'The whole week')); wt.appendChild(wStrong); wt.appendChild(el('span', null, 'One file to keep, print or send.')); whole.appendChild(wt);
+      whole.addEventListener('click', function () {
+        whole.disabled = true; wStrong.textContent = 'Making your file…'; count('web_week_file');
+        weekFile().then(share, function () {}).then(function () { whole.disabled = false; wStrong.textContent = 'All seven prayers for ' + who.name; });
+      });
+      end.appendChild(whole);
+    }
     if (nxt) {   // what comes next: a card to tap if it is already open, a plain card if it opens later
       var open = n + 1 <= d, card = el(open ? 'button' : 'div', 'next-card'), txt = el('span');
       txt.appendChild(el('small', null, open ? 'Next prayer' : n === d ? 'Tomorrow' : 'Opens ' + opens(n + 1, d)));
@@ -376,13 +386,166 @@
     });
   }
   function share(made) {
-    var name = 'over-their-lives-prayer-day-' + made.day + '.png', file;
-    try { file = new File([made.blob], name, { type: 'image/png' }); } catch (e) {}
+    var name = made.name || 'over-their-lives-prayer-day-' + made.day + '.png', file;
+    try { file = new File([made.blob], name, { type: made.blob.type || 'image/png' }); } catch (e) {}
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file] }).catch(function () {});
     var a = el('a'); a.href = URL.createObjectURL(made.blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
   }
   window.otlPrayPicture = picture;   // lets the picture be checked without the share sheet
+
+  /* ---------- the whole week as one file: nine A4 pages drawn here on the phone and bound into a PDF ----------
+     A first page with the seven days' pictures, one page for each prayer, and a last page for the app.
+     Each page is a picture, so the file looks the same in every PDF reader. Nothing is sent anywhere. */
+  function weekFile() {
+    var PW = 1240, PH = 1754, F = '"Fraunces", Georgia, serif', R = '"Radio Canada Big", "DM Sans", sans-serif', L = '"Literata", Georgia, serif';
+    var CREAM = '#FAF7F0', INK = '#241F1A', GOLDDARK = '#8A6A2A', SOFT = '#6B6156', PEACH = '#F4E7D3', DEEP = '#5A2416', THEME = W.colour;
+    var fonts = ['600 86px ' + F, '300 28px ' + F, '600 28px ' + F, '500 40px ' + R, '600 22px ' + R, '400 32px ' + R, 'italic 29px ' + L];
+    var loaded = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
+    function img(src) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
+    var scenes = W.days.map(function (_, i) { return img('/assets/pray/' + W.slug + '-day-' + (i + 1) + '.jpg'); });
+    var wants = [loaded, img('/assets/pray/mark-one-colour.svg'), img('/assets/pray/google-play-badge.png'), APPLE_LIVE ? img('/assets/pray/app-store-badge.svg') : null].concat(scenes);
+
+    return Promise.all(wants).then(function (got) {
+      var canvas = document.createElement('canvas'), c = canvas.getContext('2d'); canvas.width = PW; canvas.height = PH;
+      /* words as runs [text, font, colour]; wraps to width, draws unless dry, and returns the height used */
+      function flow(runs, x, y, width, lh, dry, centre) {
+        var lines = [[]], w = 0;
+        runs.forEach(function (run) {
+          c.font = run[1];
+          run[0].split(/(\s+)/).forEach(function (tok) {
+            if (!tok) return;
+            var tw = c.measureText(tok).width;
+            if (/^\s+$/.test(tok)) { if (w > 0) { lines[lines.length - 1].push([tok, run[1], run[2], tw]); w += tw; } return; }
+            if (w + tw > width && w > 0) { lines.push([]); w = 0; }
+            lines[lines.length - 1].push([tok, run[1], run[2], tw]); w += tw;
+          });
+        });
+        if (!dry) lines.forEach(function (line, i) {
+          while (line.length && /^\s+$/.test(line[line.length - 1][0])) line.pop();
+          var total = line.reduce(function (t, k) { return t + k[3]; }, 0), cx = centre ? x + (width - total) / 2 : x;
+          line.forEach(function (t) { c.font = t[1]; c.fillStyle = t[2]; c.fillText(t[0], cx, y + i * lh); cx += t[3]; });
+        });
+        return lines.length * lh;
+      }
+      function wide(text, font, gap) { c.font = font; var t = 0, k; for (k = 0; k < text.length; k++) t += c.measureText(text[k]).width + gap; return t - gap; }
+      /* small capitals with wide spacing; align is 0 left, 1 right, .5 centred, about x */
+      function caps(text, x, y, font, colour, gap, align) {
+        text = text.toUpperCase(); var cx = x - wide(text, font, gap) * (align || 0), k; c.font = font; c.fillStyle = colour;
+        for (k = 0; k < text.length; k++) { c.fillText(text[k], cx, y); cx += c.measureText(text[k]).width + gap; }
+      }
+      function wreath(size, x, y) {
+        if (!got[1]) return;
+        var m = document.createElement('canvas'); m.width = m.height = size * 2; var mc = m.getContext('2d');
+        mc.drawImage(got[1], 0, 0, size * 2, size * 2); mc.globalCompositeOperation = 'source-in'; mc.fillStyle = THEME; mc.fillRect(0, 0, size * 2, size * 2);
+        c.drawImage(m, x, y, size, size);
+      }
+      function round(x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+      function fresh(colour) { c.textBaseline = 'top'; c.fillStyle = colour; c.fillRect(0, 0, PW, PH); }
+      function foot(num) {
+        c.font = '600 22px ' + R; c.fillStyle = THEME; var t = 'overtheirlives.com'; c.fillText(t, (PW - c.measureText(t).width) / 2, PH - 66);
+        if (num) { c.font = '400 20px ' + R; c.fillStyle = SOFT; c.fillText(String(num), PW - 94 - c.measureText(String(num)).width, PH - 65); }
+      }
+
+      function cover() {
+        var PAD = 75, IN = PW - PAD * 2, y = 71, GAP = 15, TH = 334;
+        fresh(CREAM);
+        wreath(49, PAD, y); caps('Over Their Lives', PAD + 68, y + 14, '600 22px ' + R, THEME, 4.8);
+        y += 49 + 53; caps('A week of prayer', PAD, y, '600 23px ' + R, GOLDDARK, 4.6);
+        y += 23 + 22; c.font = '500 40px ' + R; c.fillStyle = SOFT; c.fillText('Seven prayers for ' + who.name, PAD, y);
+        y += 40 * 1.3 + 8;
+        y += flow([[curly(W.headline[0]), '600 86px ' + F, INK], [curly(W.headline[1]), '600 86px ' + F, THEME]], PAD - 3, y, IN + 6, 90) + 44;
+        /* the seven days' pictures, as designed: two, three, two */
+        [[0, 1], [2, 3, 4], [5, 6]].forEach(function (rowOf) {
+          var tw = (IN - GAP * (rowOf.length - 1)) / rowOf.length;
+          rowOf.forEach(function (i, k) {
+            var im = got[4 + i], x = PAD + k * (tw + GAP);
+            c.save(); round(x, y, tw, TH, 19); c.clip();
+            if (im) { var sc = Math.max(tw / im.width, TH / im.height), dw = im.width * sc, dh = im.height * sc; c.drawImage(im, x - (dw - tw) / 2, y - (dh - TH) * .58, dw, dh); }
+            else { c.fillStyle = THEME; c.fillRect(x, y, tw, TH); }
+            c.restore();
+          });
+          y += TH + GAP;
+        });
+        foot();
+      }
+
+      function dayPage(n) {
+        var day = W.days[n - 1], PAD = 94, IN = PW - PAD * 2, END = PH - 110;
+        /* lays the page out at one size of prayer text; dry only measures */
+        function lay(sz, dry) {
+          var y = 75, lh = Math.round(sz * 1.4);
+          if (!dry) {
+            fresh(CREAM);
+            caps('Day ' + n + ' of 7', PAD, y, '600 21px ' + R, THEME, 4.2);
+            caps('A prayer for ' + who.name, PW - PAD, y, '600 21px ' + R, THEME, 4.2, 1);
+          }
+          y += 21 + 32;
+          y += flow([[curly(day.head[0]), '600 64px ' + F, INK], [curly(day.head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
+          var vh = flow([['“' + curly(day.verse) + '”', 'italic 29px ' + L, DEEP]], PAD + 34, y + 24, IN - 68, 42, true);
+          if (!dry) {
+            c.fillStyle = PEACH; round(PAD, y, IN, vh + 24 + 14 + 21 + 24, 22); c.fill();
+            flow([['“' + curly(day.verse) + '”', 'italic 29px ' + L, DEEP]], PAD + 34, y + 24, IN - 68, 42);
+            caps(day.ref + ' · ' + W.translation, PAD + 34, y + 24 + vh + 12, '600 20px ' + R, GOLDDARK, 4);
+          }
+          y += vh + 24 + 14 + 21 + 24 + 30;
+          day.prayers[who.age].forEach(function (lines) {
+            lines.forEach(function (l) {
+              y += flow(pieces(l).map(function (x) { return [x[0], (x[1] ? '600 ' : '300 ') + sz + 'px ' + F, x[1] ? THEME : INK]; }), PAD, y, IN, lh, dry) + Math.round(sz * .32);
+            });
+            y += Math.round(sz * .55);
+          });
+          y += flow([['In Jesus’ name,', '300 ' + sz + 'px ' + F, INK]], PAD, y, IN, lh, dry) + 8;
+          y += flow([['Amen.', '600 ' + sz * 2 + 'px ' + F, THEME]], PAD, y, IN, sz * 2.2, dry);
+          return y;
+        }
+        var sz = 28; while (sz > 18 && lay(sz, true) > END) sz--;   // a long prayer takes smaller words so it stays on its own page
+        lay(sz); foot(n + 1);
+        return sz;
+      }
+
+      function last() {
+        var y = 282, gH = 128, g = got[2], a = got[3], gW = g ? Math.round(g.width * gH / g.height) : 0, aH = 86, aW = a ? Math.round(a.width * aH / a.height) : 0;
+        fresh(PEACH);
+        wreath(147, (PW - 147) / 2, y); y += 147 + 49;
+        y += flow([['Get the Over Their Lives app', '600 71px ' + F, INK]], 94, y, PW - 188, 80, false, true) + 22;
+        y += flow([['to keep praying, speaking, and declaring over ' + who.name + ' every day.', '400 32px ' + R, DEEP]], 225, y, PW - 450, 48, false, true) + 52;
+        var bx = (PW - gW - (aW ? aW + 26 : 0)) / 2;
+        if (a) { c.drawImage(a, bx, y + (gH - aH) / 2, aW, aH); bx += aW + 26; }
+        if (g) c.drawImage(g, bx, y, gW, gH);
+        y += gH + 40;
+        flow([['overtheirlives.com', '600 30px ' + R, THEME]], 94, y, PW - 188, 38, false, true);
+      }
+
+      function shot() { return new Promise(function (ok, no) { canvas.toBlob(function (b) { b ? b.arrayBuffer().then(function (buf) { ok(new Uint8Array(buf)); }, no) : no(); }, 'image/jpeg', .9); }); }
+      var jobs = [cover].concat(W.days.map(function (_, i) { return function () { return dayPage(i + 1); }; }), [last]), shots = [], sizes = [];
+      return jobs.reduce(function (before, job) {
+        return before.then(function () { var r = job(); if (r) sizes.push(r); return shot(); }).then(function (jpg) { shots.push(jpg); });
+      }, Promise.resolve()).then(function () { return { blob: pdf(shots, PW, PH), name: 'over-their-lives-' + W.slug + '-week.pdf', sizes: sizes }; });
+    });
+  }
+  /* A plain PDF whose pages are JPEG pictures, each filling an A4 sheet. */
+  function pdf(shots, pw, ph) {
+    var parts = [], at = 0, offs = [], n = shots.length, AW = 595.28, AH = 841.89, enc = new TextEncoder();
+    function put(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); at += b.length; }
+    function obj(id, body) { offs[id] = at; put(id + ' 0 obj\n' + body); }
+    put('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+    var kids = shots.map(function (_, i) { return (3 + i * 3) + ' 0 R'; }).join(' ');
+    obj(2, '<< /Type /Pages /Count ' + n + ' /Kids [' + kids + '] >>\nendobj\n');
+    shots.forEach(function (jpg, i) {
+      var p = 3 + i * 3, draw = 'q ' + AW + ' 0 0 ' + AH + ' 0 0 cm /P Do Q';
+      obj(p, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + AW + ' ' + AH + '] /Resources << /XObject << /P ' + (p + 2) + ' 0 R >> >> /Contents ' + (p + 1) + ' 0 R >>\nendobj\n');
+      obj(p + 1, '<< /Length ' + draw.length + ' >>\nstream\n' + draw + '\nendstream\nendobj\n');
+      obj(p + 2, '<< /Type /XObject /Subtype /Image /Width ' + pw + ' /Height ' + ph + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+      put(jpg); put('\nendstream\nendobj\n');
+    });
+    var count = 3 + n * 3, xref = at, i, table = 'xref\n0 ' + count + '\n0000000000 65535 f \n';
+    for (i = 1; i < count; i++) table += ('0000000000' + offs[i]).slice(-10) + ' 00000 n \n';
+    put(table + 'trailer\n<< /Size ' + count + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  window.otlPrayWeekFile = weekFile;   // lets the file be checked without the share sheet
 
   /* ---------- which view ---------- */
   function route() {
