@@ -4,12 +4,19 @@
 (function () {
   var W = window.OTL_WEEK, root = document.getElementById('pray');
   if (!W || !root) return;
+  /* each week brings its own colours: the theme, the deep tone for scripture, and the four shades laid over the room picture.
+     A week that names none gets the first week's warm browns. */
+  var ROOM = W.room || ['46,16,9', '64,24,13', '54,20,11', '32,11,6'], DEEPTONE = W.deep || '#5A2416';
+  root.style.setProperty('--theme', W.colour);
+  if (W.room) { root.style.setProperty('--room', 'rgb(' + ROOM[1] + ')'); root.style.setProperty('--veil', ROOM[3]); }
 
   var AGES = [['little_ones', 'Little Ones', '0 to 5'], ['growing_ones', 'Growing Ones', '6 to 12'], ['young_ones', 'Young Ones', '13 and up']];
   var PRON = { son: { 'he/she': 'he', 'him/her': 'him', 'his/her': 'his' }, daughter: { 'he/she': 'she', 'him/her': 'her', 'his/her': 'her' } };
   var WEEKDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var PARTS = ['Praise', 'Ask', 'Thanks'];
+  /* a day may carry its own title for Little Ones, as the app does; named(day) gives the title and heading for the age chosen */
+  function named(day) { return (who.age === 'little_ones' && day.little) || day; }
   var who = { name: '', child: null, age: null };
   var DAY = 864e5, first = new Date(W.start[0], W.start[1] - 1, W.start[2]);
 
@@ -94,7 +101,7 @@
     var list = el('ol', 'week');
     W.days.forEach(function (day, i) {
       var n = i + 1, open = n <= d, li = el('li'), b = el('button'); b.type = 'button';
-      var t = el('span', 't', curly(day.title));
+      var t = el('span', 't', curly(named(day).title));
       b.appendChild(el('span', 'n', n)); b.appendChild(t);
       if (!after && n === d) { li.className = 'today'; b.appendChild(el('span', 'tag', 'TODAY')); }
       if (!open) {
@@ -183,7 +190,7 @@
   function prayer(n) {
     var day = W.days[n - 1], v = el('div', 'room'), bg = el('div', 'room-bg'), inn = el('div', 'room-in');
     /* each day's room has its own picture, /assets/pray/<theme>-room-<n>.jpg; the week's scene stands in if one is missing */
-    var shade = 'linear-gradient(180deg, rgba(46,16,9,.92), rgba(64,24,13,.8) 30%, rgba(54,20,11,.84) 62%, rgba(32,11,6,.96)), ';
+    var shade = 'linear-gradient(180deg, rgba(' + ROOM[0] + ',.92), rgba(' + ROOM[1] + ',.8) 30%, rgba(' + ROOM[2] + ',.84) 62%, rgba(' + ROOM[3] + ',.96)), ';
     var own = new Image(); own.onerror = function () { bg.style.backgroundImage = shade + 'url(/assets/pray/' + W.slug + '-scene.jpg)'; };
     own.src = '/assets/pray/' + W.slug + '-room-' + n + '.jpg';
     bg.style.backgroundImage = shade + 'url(' + own.src + ')';
@@ -196,7 +203,7 @@
     var body = el('div', 'room-body'), ahead = [];
     function add(node, plain) { if (!plain) { node.classList.add('ahead'); ahead.push(node); } body.appendChild(node); return node; }
     add(el('span', 'label', 'The Word'), true);
-    add(el('h1', 'heavy', curly(day.title)), true);
+    add(el('h1', 'heavy', curly(named(day).title)), true);
     var forr = el('p', 'for', 'A prayer for ' + who.name + ' · '), change = el('button', 'linkish', 'change'); change.type = 'button';
     change.addEventListener('click', function () { ask(n); }); forr.appendChild(change); add(forr, true);
     var word = el('div', 'verse'); word.appendChild(el('p', null, '“' + curly(day.verse) + '”')); word.appendChild(el('span', 'label', day.ref + ' · ' + W.translation));
@@ -242,7 +249,7 @@
     if (nxt) {   // what comes next: a card to tap if it is already open, a plain card if it opens later
       var open = n + 1 <= d, card = el(open ? 'button' : 'div', 'next-card'), txt = el('span');
       txt.appendChild(el('small', null, open ? 'Next prayer' : n === d ? 'Tomorrow' : 'Opens ' + opens(n + 1, d)));
-      txt.appendChild(el('strong', null, curly(nxt.title))); card.appendChild(txt);
+      txt.appendChild(el('strong', null, curly(named(nxt).title))); card.appendChild(txt);
       if (open) { card.type = 'button'; var go = el('em', null, '→'); go.setAttribute('aria-hidden', 'true'); card.appendChild(go); card.addEventListener('click', function () { location.hash = 'day-' + (n + 1); }); }
       end.appendChild(card);
     }
@@ -275,7 +282,7 @@
     function img(src) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
     /* each day has its own cover picture, /assets/pray/<theme>-day-<n>.jpg; the week's scene stands in if one is missing */
     var scene = img('/assets/pray/' + W.slug + '-day-' + n + '.jpg').then(function (im) { return im || img('/assets/pray/' + W.slug + '-scene.jpg'); });
-    var PEACH = '#F4E7D3', DEEP = '#5A2416';
+    var PEACH = '#F4E7D3', DEEP = DEEPTONE;
 
     return Promise.all([loaded, img('/assets/pray/mark-one-colour.svg'), scene, img('/assets/pray/google-play-badge.png'), APPLE_LIVE ? img('/assets/pray/app-store-badge.svg') : null]).then(function (got) {
       var canvas = document.createElement('canvas'), c = canvas.getContext('2d');
@@ -328,7 +335,7 @@
           if (pic) {
             c.drawImage(pic, 0, draw.picY, PW, picH);
             var g = c.createLinearGradient(0, draw.picY, 0, draw.picY + 330);
-            g.addColorStop(0, THEME); g.addColorStop(.25, THEME); g.addColorStop(1, 'rgba(168,75,51,0)');
+            g.addColorStop(0, THEME); g.addColorStop(.25, THEME); g.addColorStop(1, 'rgba(' + parseInt(THEME.slice(1, 3), 16) + ',' + parseInt(THEME.slice(3, 5), 16) + ',' + parseInt(THEME.slice(5, 7), 16) + ',0)');
             c.fillStyle = g; c.fillRect(0, draw.picY - 1, PW, 332);
           }
           c.fillStyle = CREAM; c.beginPath(); c.ellipse(PW / 2, draw.top, PW / 2 + 40, 66, 0, 0, Math.PI * 2); c.fill();
@@ -339,7 +346,7 @@
         y += 52 + 44;
         y += spaced(curly(W.theme), PAD, y, '600 23px ' + R, 'rgba(250,247,240,.78)', 4.6, draw, false, IN) + 8;
         c.font = '600 34px ' + R; if (draw) { c.fillStyle = GOLD; c.fillText('A prayer for ' + who.name, PAD, y); } y += 34 * 1.3 + 12;
-        y += flow([[curly(day.head[0]), '600 104px ' + F, CREAM], [curly(day.head[1]), '600 104px ' + F, GOLD]], PAD - 4, y, IN + 8, 104, draw);
+        y += flow([[curly(named(day).head[0]), '600 104px ' + F, CREAM], [curly(named(day).head[1]), '600 104px ' + F, GOLD]], PAD - 4, y, IN + 8, 104, draw);
         var picY = y - 210, topH = pic ? picY + picH : y + 110;
         y = topH + 30;
         /* the scripture: large italics under a gold quote mark */
@@ -399,7 +406,7 @@
      Each page is a picture, so the file looks the same in every PDF reader. Nothing is sent anywhere. */
   function weekFile() {
     var PW = 1240, PH = 1754, F = '"Fraunces", Georgia, serif', R = '"Radio Canada Big", "DM Sans", sans-serif', L = '"Literata", Georgia, serif';
-    var CREAM = '#FAF7F0', INK = '#241F1A', GOLDDARK = '#8A6A2A', SOFT = '#6B6156', PEACH = '#F4E7D3', DEEP = '#5A2416', THEME = W.colour;
+    var CREAM = '#FAF7F0', INK = '#241F1A', GOLDDARK = '#8A6A2A', SOFT = '#6B6156', PEACH = '#F4E7D3', DEEP = DEEPTONE, THEME = W.colour;
     var fonts = ['600 86px ' + F, '300 28px ' + F, '600 28px ' + F, '500 40px ' + R, '600 22px ' + R, '400 32px ' + R, 'italic 29px ' + L];
     var loaded = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
     function img(src) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
@@ -481,7 +488,7 @@
             caps('A prayer for ' + who.name, PW - PAD, y, '600 21px ' + R, THEME, 4.2, 1);
           }
           y += 21 + 32;
-          y += flow([[curly(day.head[0]), '600 64px ' + F, INK], [curly(day.head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
+          y += flow([[curly(named(day).head[0]), '600 64px ' + F, INK], [curly(named(day).head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
           var vh = flow([['“' + curly(day.verse) + '”', 'italic 29px ' + L, DEEP]], PAD + 34, y + 24, IN - 68, 42, true);
           if (!dry) {
             c.fillStyle = PEACH; round(PAD, y, IN, vh + 24 + 14 + 21 + 24, 22); c.fill();

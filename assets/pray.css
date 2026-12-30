@@ -107,7 +107,7 @@
 .pw .side .app .badges { justify-content: flex-start; margin-left: -10px; }
 
 /* the prayer room: one part at a time on the week's own picture, deepened, as in the app */
-.pw .room { position: relative; background: #4a1c10; color: var(--bg); overflow-x: clip; }
+.pw .room { position: relative; background: var(--room, #4a1c10); color: var(--bg); overflow-x: clip; }
 .pw .room-bg { position: -webkit-sticky; position: sticky; top: 0; height: 100vh; height: 100svh; background-size: cover; background-position: center bottom; }
 .pw .room-in { position: relative; z-index: 1; max-width: 560px; margin: -100vh auto 0; margin: -100svh auto 0; padding: 0 24px; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: flex; flex-direction: column; }
 .pw .room-top { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; font-size: 14px; color: rgba(250,247,240,.76); }
@@ -118,7 +118,7 @@
 .pw .room .line { font-family: "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "opsz" 30; font-size: 21px; line-height: 1.42; margin: 0 0 16px; }
 .pw .room .line b { font-weight: 600; color: var(--gold); }
 .pw .room .part-label { display: block; margin: 30px 0 16px; }
-.pw .room-veil { position: sticky; bottom: 0; height: 110px; margin-top: -110px; width: 100vw; margin-left: calc(50% - 50vw); pointer-events: none; background: linear-gradient(180deg, rgba(34,11,6,0), rgba(34,11,6,.94)); }
+.pw .room-veil { position: sticky; bottom: 0; height: 110px; margin-top: -110px; width: 100vw; margin-left: calc(50% - 50vw); pointer-events: none; background: linear-gradient(180deg, rgba(var(--veil, 34,11,6),0), rgba(var(--veil, 34,11,6),.94)); }
 .pw .room .label { color: var(--gold); font-size: 12px; letter-spacing: .16em; }
 .pw .room h1 { font-size: 36px; line-height: 1.05; margin: 12px 0 6px; color: var(--bg); }
 .pw .room .for { font-size: 14px; color: rgba(250,247,240,.76); margin: 0 0 30px; }
