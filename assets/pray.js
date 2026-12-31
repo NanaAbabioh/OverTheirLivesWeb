@@ -21,6 +21,10 @@
   function named(day) { return (who.age === 'little_ones' && day.little) || day; }
   var who = { name: '', child: null, age: null };
   var DAY = 864e5, first = new Date(W.start[0], W.start[1] - 1, W.start[2]);
+  /* The whole-week file is sold from 15 January 2027; before that day it is made at no charge (founder, 30 December 2026).
+     NOW is the date today() last worked from, so a look-ahead date on a developer's machine moves this too. */
+  var SOLD_FROM = new Date(2027, 0, 15), NOW = new Date(), LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), landed = false;
+  function sold() { today(); return W.slug !== 'purpose' && NOW >= SOLD_FROM; }   // the first week, Purpose, stays at no charge for good (founder, 30 December 2026)
 
   /* Which day of the week it is on the visitor's own phone: 1 to 7 during the week, less before, more after. */
   function today() {
@@ -32,6 +36,7 @@
       else if (local || PREVIEW) m = /on=(\d{4})-(\d\d)-(\d\d)/.exec(sessionStorage.getItem('otl-on') || '');
     } catch (e) {}
     if (m) now = new Date(+m[1], +m[2] - 1, +m[3]);
+    NOW = now;
     var d = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - first) / DAY) + 1;
     var OPEN_EARLY = false;   // 29 December 2026, founder: every day open before the week begins, so he can look the pages over. Set to false to close them again; from the first day the real date takes over either way.
     return d < 1 && OPEN_EARLY && !m ? 7 : d;
@@ -238,7 +243,8 @@
     end.appendChild(el('p', 'orbs-note', 'Save keeps the whole prayer as one picture on your phone.'));
 
     var d = today(), nxt = W.days[n];
-    if (d >= 7) {   // from the day the seventh prayer opens: all seven prayers as one file, made here on the phone (founder, 29 December 2026: never before day 7)
+    if (d >= 7 && sold()) end.appendChild(offer());
+    else if (d >= 7) {   // from the day the seventh prayer opens: all seven prayers as one file, made here on the phone (founder, 29 December 2026: never before day 7)
       var whole = el('button', 'whole'), wt = el('span'), wStrong = el('strong', null, 'All seven prayers for ' + who.name); whole.type = 'button';
       whole.appendChild(icon('M6 3.5h9l4 4v13H6zM14.5 3.5v4.5h4.5M9 12.5h7M9 16h7'));
       wt.appendChild(el('small', null, 'The whole week')); wt.appendChild(wStrong); wt.appendChild(el('span', null, 'One file to keep, print or send.')); whole.appendChild(wt);
@@ -264,6 +270,7 @@
 
     /* Bring each line up as it comes into the lower part of the screen. Without the means to watch, show everything. */
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (landed) { landed = false; still = true; setTimeout(function () { var o = end.querySelector('.offer'); if (o) o.scrollIntoView({ block: 'center' }); }, 60); }   // back from paying: straight to the file
     if (!('IntersectionObserver' in window) || still) ahead.forEach(function (x) { x.classList.add('reached'); });
     else {
       var watch = new IntersectionObserver(function (seen) {
@@ -406,9 +413,10 @@
   /* ---------- the whole week as one file: nine A4 pages drawn here on the phone and bound into a PDF ----------
      A first page with the seven days' pictures, one page for each prayer, and a last page for the app.
      Each page is a picture, so the file looks the same in every PDF reader. Nothing is sent anywhere. */
-  function weekFile() {
+  function weekFile(opt) {
+    opt = opt || {};   // sold: the paid layout; done: the date written on its first page; only + look: just those pages, as pictures for the offer
     var PW = 1240, PH = 1754, F = '"Fraunces", Georgia, serif', R = '"Radio Canada Big", "DM Sans", sans-serif', L = '"Literata", Georgia, serif';
-    var CREAM = '#FAF7F0', INK = '#241F1A', GOLDDARK = '#8A6A2A', SOFT = '#6B6156', PEACH = '#F4E7D3', DEEP = DEEPTONE, THEME = W.colour;
+    var CREAM = '#FAF7F0', INK = '#241F1A', GOLD = '#F2C879', GOLDDARK = '#8A6A2A', SOFT = '#6B6156', PEACH = '#F4E7D3', DEEP = DEEPTONE, THEME = W.colour;
     var fonts = ['600 86px ' + F, '300 28px ' + F, '600 28px ' + F, '500 40px ' + R, '600 22px ' + R, '400 32px ' + R, 'italic 29px ' + L];
     var loaded = document.fonts && document.fonts.load ? Promise.all(fonts.map(function (f) { return document.fonts.load(f).catch(function () {}); })) : Promise.resolve();
     function img(src) { return new Promise(function (ok) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; }); }
@@ -460,7 +468,8 @@
         var PAD = 75, IN = PW - PAD * 2, y = 71, GAP = 15, TH = 334;
         fresh(CREAM);
         wreath(49, PAD, y); caps('Over Their Lives', PAD + 68, y + 14, '600 22px ' + R, THEME, 4.8);
-        y += 49 + 53; caps('A week of prayer', PAD, y, '600 23px ' + R, GOLDDARK, 4.6);
+        var a = dateOf(1), z = dateOf(7), span = a.getDate() + (a.getMonth() === z.getMonth() ? '' : ' ' + MONTH[a.getMonth()]) + ' to ' + z.getDate() + ' ' + MONTH[z.getMonth()] + ' ' + z.getFullYear();
+        y += 49 + 53; caps('A week of prayer' + (opt.sold ? ' · ' + span : ''), PAD, y, '600 23px ' + R, GOLDDARK, 4.6);
         y += 23 + 22; c.font = '500 40px ' + R; c.fillStyle = SOFT; c.fillText('Seven prayers for ' + who.name, PAD, y);
         y += 40 * 1.3 + 8;
         y += flow([[curly(W.headline[0]), '600 86px ' + F, HEADTONE], [curly(W.headline[1]), '600 86px ' + F, THEME]], PAD - 3, y, IN + 6, 90) + 44;
@@ -476,12 +485,35 @@
           });
           y += TH + GAP;
         });
+        if (opt.sold) {   // the day the parent made the file theirs
+          var on = opt.done || new Date();
+          c.font = 'italic 30px ' + L; c.fillStyle = SOFT; c.fillText('Prayed over ' + who.name + ' · completed ' + on.getDate() + ' ' + MONTH[on.getMonth()] + ' ' + on.getFullYear(), PAD, y + 16);
+        }
         foot();
       }
 
       function dayPage(n) {
         var day = W.days[n - 1], PAD = 94, IN = PW - PAD * 2, END = PH - 110;
         /* lays the page out at one size of prayer text; dry only measures */
+        /* the paid file: the day's picture and its title as one tile across the page, in the week's colour (founder, 30 December 2026) */
+        function tile(x, y, w, dry) {
+          var H = 236, PIC = 372, tx = x + PIC + 38, tw = w - PIC - 38 - 34, fs = 58, th, im = got[4 + n - 1];
+          function runs() { return [[curly(named(day).head[0]), '600 ' + fs + 'px ' + F, CREAM], [curly(named(day).head[1]), '600 ' + fs + 'px ' + F, GOLD]]; }
+          while (fs > 34 && flow(runs(), tx, 0, tw, Math.round(fs * 1.1), true) > H - 44) fs -= 2;
+          th = flow(runs(), tx, 0, tw, Math.round(fs * 1.1), true);
+          if (!dry) {
+            c.save(); round(x, y, w, H, 22); c.clip(); c.fillStyle = THEME; c.fillRect(x, y, w, H);
+            if (im) {
+              var sc = Math.max(PIC / im.width, H / im.height), dw = im.width * sc, dh = im.height * sc;
+              c.save(); c.beginPath(); c.rect(x, y, PIC, H); c.clip(); c.drawImage(im, x - (dw - PIC) / 2, y - (dh - H) * .58, dw, dh); c.restore();
+              var k = parseInt(THEME.slice(1), 16), rgb = (k >> 16) + ',' + (k >> 8 & 255) + ',' + (k & 255), g = c.createLinearGradient(x + PIC - 80, 0, x + PIC, 0);
+              g.addColorStop(0, 'rgba(' + rgb + ',0)'); g.addColorStop(1, 'rgba(' + rgb + ',1)'); c.fillStyle = g; c.fillRect(x + PIC - 80, y, 81, H);   // the picture's edge melts into the tile
+            }
+            c.restore();
+            flow(runs(), tx, y + (H - th) / 2 - 4, tw, Math.round(fs * 1.1));
+          }
+          return H;
+        }
         function lay(sz, dry) {
           var y = 75, lh = Math.round(sz * 1.4);
           if (!dry) {
@@ -490,7 +522,8 @@
             caps('A prayer for ' + who.name, PW - PAD, y, '600 21px ' + R, THEME, 4.2, 1);
           }
           y += 21 + 32;
-          y += flow([[curly(named(day).head[0]), '600 64px ' + F, HEADTONE], [curly(named(day).head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
+          if (opt.sold) y += tile(PAD, y - 6, IN, dry) + 22;
+          else y += flow([[curly(named(day).head[0]), '600 64px ' + F, HEADTONE], [curly(named(day).head[1]), '600 64px ' + F, THEME]], PAD - 2, y, IN + 4, 69, dry) + 24;
           var vh = flow([['“' + curly(day.verse) + '”', 'italic 29px ' + L, DEEP]], PAD + 34, y + 24, IN - 68, 42, true);
           if (!dry) {
             c.fillStyle = PEACH; round(PAD, y, IN, vh + 24 + 14 + 21 + 24, 22); c.fill();
@@ -528,10 +561,68 @@
 
       function shot() { return new Promise(function (ok, no) { canvas.toBlob(function (b) { b ? b.arrayBuffer().then(function (buf) { ok(new Uint8Array(buf)); }, no) : no(); }, 'image/jpeg', .9); }); }
       var jobs = [cover].concat(W.days.map(function (_, i) { return function () { return dayPage(i + 1); }; }), [last]), shots = [], sizes = [];
+      if (opt.only) jobs = opt.only.map(function (i) { return jobs[i]; });
       return jobs.reduce(function (before, job) {
         return before.then(function () { var r = job(); if (r) sizes.push(r); return shot(); }).then(function (jpg) { shots.push(jpg); });
-      }, Promise.resolve()).then(function () { return { blob: pdf(shots, PW, PH), name: 'over-their-lives-' + W.slug + '-week.pdf', sizes: sizes }; });
+      }, Promise.resolve()).then(function () {
+        if (opt.look) return shots.map(function (jpg) { return URL.createObjectURL(new Blob([jpg], { type: 'image/jpeg' })); });
+        return { blob: pdf(shots, PW, PH), name: 'over-their-lives-' + W.slug + '-week.pdf', sizes: sizes };
+      });
     });
+  }
+
+  /* ---------- the whole-week file as something to buy (from 15 January 2027) ----------
+     The site's own small server, /api/week-file, does three things and nothing else: says whether the file is sold in the
+     visitor's country and at which of the two prices, opens the payment page, and afterwards checks that the payment was made.
+     The child's name is never part of any of it. What the phone keeps afterwards is a note that this week's file is paid for. */
+  var KEPT = 'otl-week-' + W.slug;
+  function kept() { try { return JSON.parse(localStorage.getItem(KEPT) || 'null'); } catch (e) { return null; } }
+  function shop(query, body) {
+    if (LOCAL) {   // on a developer's machine there is no server: ?shop=199, 99 or none stands in for it
+      var as = 'none'; try { as = /[?&]shop=(\w+)/.exec(location.search) ? RegExp.$1 : sessionStorage.getItem('otl-shop') || '199'; sessionStorage.setItem('otl-shop', as); } catch (e) {}
+      if (body) return Promise.resolve({ url: location.pathname + '?paid=cs_test_local#day-7' });
+      if (/paid=/.test(query)) return Promise.resolve({ pass: 'local', done: new Date().toISOString().slice(0, 10) });
+      return Promise.resolve(as === 'none' ? { sold: false } : { sold: true, price: as === '99' ? '$0.99' : '$1.99' });
+    }
+    return fetch('/api/week-file' + query, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined)
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); });
+  }
+  function offer() {
+    var box = el('div', 'offer'), fan = el('div', 'fan'), have = kept(), done = have && have.done ? new Date(have.done + 'T12:00:00') : NOW;
+    box.hidden = true; box.appendChild(fan);
+    weekFile({ sold: true, done: done, only: [0, 1], look: true }).then(function (urls) {   // the file's own first two pages, with the child's name on them
+      [urls[1], urls[0]].forEach(function (u, i) { var im = el('img', i ? 'a' : 'b'); im.alt = ''; im.src = u; fan.appendChild(im); });
+    }, function () {});
+    var h = el('h3'), get = el('button', 'get'), fine = el('p', 'fine'); get.type = 'button';
+    if (have) {
+      box.hidden = false; box.insertBefore(el('span', 'label', 'Thank you'), fan);
+      h.appendChild(document.createTextNode(who.name + '’s seven prayers ')); h.appendChild(el('span', null, 'are ready.'));
+      get.textContent = 'Save your file'; fine.textContent = 'Save it to your phone, print it, or send it to family.';
+      get.addEventListener('click', function () {
+        get.disabled = true; get.textContent = 'Making your file…'; count('web_week_file');
+        weekFile({ sold: true, done: done }).then(share, function () {}).then(function () { get.disabled = false; get.textContent = 'Save your file'; });
+      });
+      box.appendChild(h); box.appendChild(get); box.appendChild(fine);
+      return box;
+    }
+    h.appendChild(document.createTextNode('All seven prayers for ' + who.name + ', ')); h.appendChild(el('span', null, 'in one place.'));
+    fine.textContent = 'Card, Apple Pay or Google Pay. Shows as LINK.COM on your statement.';
+    box.appendChild(h); box.appendChild(el('p', null, 'Come back to them whenever you want to pray them again.')); box.appendChild(get); box.appendChild(fine);
+    shop('?week=' + W.slug).then(function (r) {
+      box.hidden = false;
+      if (!r.sold) {   // not sold in this country: a quiet note, and everything else on the page as it was
+        box.className = 'offer-none'; box.textContent = '';
+        box.appendChild(el('strong', null, 'All seven prayers in one file')); box.appendChild(document.createTextNode('This isn’t available in your country yet. You can still pray each day here and save each prayer as a picture.'));
+        return;
+      }
+      get.textContent = 'Get all seven · ' + r.price;
+      get.addEventListener('click', function () {
+        get.disabled = true; count('web_week_buy');
+        try { sessionStorage.setItem('otl-who', JSON.stringify(who)); } catch (e) {}   // so the name is still here on the way back from the payment page; cleared on return, and it never leaves the phone
+        shop('', { week: W.slug }).then(function (go) { location.href = go.url; }, function () { get.disabled = false; fine.textContent = 'That didn’t go through. Please try again.'; });
+      });
+    }, function () {});
+    return box;
   }
   /* A plain PDF whose pages are JPEG pictures, each filling an A4 sheet. */
   function pdf(shots, pw, ph) {
@@ -564,5 +655,15 @@
     ready() ? prayer(n) : ask(n);
   }
   window.addEventListener('hashchange', route);
+  var paid = /[?&]paid=([\w-]+)/.exec(location.search);
+  if (paid) {   // back from the payment page: put the name back, check the payment, and keep the note that this week's file is paid for
+    try { var w = JSON.parse(sessionStorage.getItem('otl-who') || 'null'); if (w) { who.name = w.name; who.child = w.child; who.age = w.age; } sessionStorage.removeItem('otl-who'); } catch (e) {}
+    history.replaceState(null, '', location.pathname + location.hash);
+    shop('?week=' + W.slug + '&paid=' + paid[1]).then(function (r) {
+      if (!r || !r.pass) return;
+      try { localStorage.setItem(KEPT, JSON.stringify({ pass: r.pass, done: r.done })); } catch (e) {}
+      count('web_week_paid'); landed = true; route();
+    }, function () {});
+  }
   route();
 })();

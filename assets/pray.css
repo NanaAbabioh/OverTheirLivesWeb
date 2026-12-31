@@ -143,6 +143,21 @@
 .pw .whole strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 19px; font-weight: 600; line-height: 1.25; }
 .pw .whole span span { display: block; font-size: 13.5px; margin-top: 3px; }
 .pw .whole[disabled] { opacity: .7; cursor: default; }
+.pw .room .offer { margin-top: 26px; padding: 24px 20px 20px; border-radius: 20px; background: var(--bg); text-align: center; }
+.pw .room .offer .label { display: block; margin-bottom: 12px; color: var(--golddark); }
+.pw .room .offer .fan { position: relative; height: 214px; margin-bottom: 16px; }
+.pw .room .offer .fan img { position: absolute; left: 50%; width: 140px; border-radius: 5px; box-shadow: 0 8px 22px rgba(20,30,25,.28); }
+.pw .room .offer .fan .a { top: 8px; margin-left: -118px; transform: rotate(-7deg); }
+.pw .room .offer .fan .b { top: 14px; margin-left: -20px; transform: rotate(6deg); }
+.pw .room .offer h3 { font-family: "Fraunces", Georgia, serif; font-size: 26px; font-weight: 600; line-height: 1.15; color: #1A2B44; margin: 0; }
+.pw .room .offer h3 span { color: var(--theme); }
+.pw .room .offer p { font-size: 15px; line-height: 1.5; color: #4A4239; margin: 10px 0 0; }
+.pw .room .offer .get { display: block; width: 100%; margin-top: 18px; padding: 15px; border-radius: 14px; background: var(--theme); color: var(--bg); font-size: 17px; font-weight: 600; text-align: center; }
+.pw .room .offer .get[disabled] { opacity: .7; cursor: default; }
+.pw .room .offer .get:focus-visible { outline-color: #1A2B44; }
+.pw .room .offer .fine { font-size: 12px; line-height: 1.45; color: var(--soft); }
+.pw .room .offer-none { margin-top: 26px; padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(242,200,121,.45); text-align: left; font-size: 14.5px; line-height: 1.45; color: rgba(250,247,240,.84); }
+.pw .room .offer-none strong { display: block; font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 600; color: var(--gold); margin-bottom: 4px; }
 .pw .all { display: block; margin: 18px auto 30px; font-size: 15px; color: rgba(250,247,240,.8); text-decoration: underline; text-underline-offset: 3px; }
 .pw .room .app { position: relative; z-index: 1; margin: 0; padding: 26px 24px 30px; border-top: 0; background: var(--bg); }
 .pw .room button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
