@@ -4,7 +4,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/how-it-works", "destination": "/", "permanent": false },
-    { "source": "/pray", "destination": "/pray/purpose", "permanent": false }
+    { "source": "/pray", "destination": "/pray/purpose", "permanent": false },
+    { "source": "/pray/school", "destination": "/pray/academic-success", "permanent": false }
   ],
   "rewrites": [
     { "source": "/join/:token*", "destination": "/join" },
