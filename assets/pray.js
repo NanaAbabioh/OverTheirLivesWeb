@@ -28,7 +28,7 @@
 
   /* Which day of the week it is on the visitor's own phone: 1 to 7 during the week, less before, more after. */
   function today() {
-    var now = new Date(), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var now = new Date(), local = /^(localhost|127\.0\.0\.1)$|\.vercel\.app$/.test(location.hostname);   // also Vercel's own preview addresses, so a build can be tried there with ?on= before its day
     var PREVIEW = false;   // 29 December 2026: lets the founder look ahead on the live site with ?on=; set to false to switch it off
     var m = (local || PREVIEW) && /[?&]on=(\d{4})-(\d\d)-(\d\d)/.exec(location.search);   // otherwise for testing on a developer's machine only
     try {   // the look-ahead lasts for the visit, so it survives a link that drops the ?on= part
