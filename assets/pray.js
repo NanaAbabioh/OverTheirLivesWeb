@@ -61,7 +61,7 @@
 
   /* Store links. The App Store button shows once APPLE_LIVE is true: set it the day Apple approves. */
   var STORES = { apple: 'https://apps.apple.com/app/id6824307573', google: 'https://play.google.com/store/apps/details?id=com.blventerprises.overtheirlives' };
-  var APPLE_LIVE = false;
+  var APPLE_LIVE = true;
 
   /* The way to the app. After a prayer it speaks of the child by name; the name is only ever on this page. */
   function appLine(named) {
